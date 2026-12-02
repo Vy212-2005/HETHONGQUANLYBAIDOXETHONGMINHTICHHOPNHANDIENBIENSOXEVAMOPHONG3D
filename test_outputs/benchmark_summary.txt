@@ -1,0 +1,10 @@
+﻿==============================================================
+BÁO CÁO BENCHMARK MODULE AI NHẬN DIỆN BIỂN SỐ (NGÀY 7)
+==============================================================
+- Tổng số ảnh kiểm thử (Test Set)       : 50 ảnh
+- Số ảnh đọc thành công chuẩn Regex VN  : 49/50 (98.00%)
+- Thời gian xử lý trung bình            : 243.95 ms/frame
+- Tốc độ xử lý tương đương              : 4.1 FPS
+- File chi tiết từng ảnh                : test_outputs\benchmark_results.csv
+- Thư mục ảnh mẫu kết quả               : test_outputs\annotated_samples
+==============================================================

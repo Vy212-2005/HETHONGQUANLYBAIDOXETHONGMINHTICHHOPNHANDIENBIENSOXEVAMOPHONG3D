@@ -1,0 +1,4 @@
+﻿Dataset,Split,So_Anh_Test,Precision_%,Recall_%,mAP50_%,E2E_Regex_Acc_%,Latency_ms
+1. Roboflow Official,test,50,93.63,94.0,91.17,98.0,227.14
+2. Roboflow Open (Biiii),test,50,92.18,94.06,94.44,78.0,225.33
+3. Academic Benchmark (trungdinh22),test,50,86.65,69.96,77.51,42.0,137.24

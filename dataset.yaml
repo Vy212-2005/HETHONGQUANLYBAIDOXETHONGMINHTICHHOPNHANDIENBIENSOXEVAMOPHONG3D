@@ -1,0 +1,12 @@
+# Đường dẫn tương đối tới thư mục dataset
+path: ./datasets/vietnam_license_plates
+
+# Đường dẫn ảnh cho các tập dữ liệu
+train: train/images
+val: val/images
+test: test/images
+
+# Số lượng lớp (Class) và tên lớp nhận diện
+nc: 1
+names:
+  0: license_plate

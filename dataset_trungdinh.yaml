@@ -1,0 +1,8 @@
+path: ./datasets/vn_plate_trungdinh
+train: train/images
+val: val/images
+test: test/images
+
+nc: 1
+names:
+  0: license_plate

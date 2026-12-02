@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking 3D - Digital Twin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { overflow: hidden; background: #0b1120; color: #f8fafc; }
+    #canvas-container { width: 100vw; height: 100vh; }
+
+    .panel {
+      position: absolute; top: 16px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    #left-panel { left: 16px; width: 300px; }
+    #right-panel { right: 16px; width: 320px; }
+
+    .stats { display: flex; justify-content: space-between; margin: 12px 0; font-size: 14px; }
+    .slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .slot-card { padding: 8px 10px; border-radius: 8px; font-size: 13px; border: 1px solid #22c55e; background: rgba(34, 197, 94, 0.15); }
+    .slot-card.occupied { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; padding: 10px 0; border-radius: 8px; border: none; color: #fff; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #btn-in { background: #16a34a; }
+    #btn-out { background: #dc2626; }
+
+    #status-box { margin-top: 12px; padding: 10px; border-radius: 8px; background: #020617; font-size: 13px; color: #94a3b8; line-height: 1.4; }
+    .api-link { display: inline-block; margin-top: 10px; font-size: 12px; color: #38bdf8; text-decoration: none; }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Bảng thống kê bên trái -->
+  <div id="left-panel" class="panel">
+    <h2 style="font-size: 18px; color: #38bdf8;">SMART PARKING 3D</h2>
+    <div class="stats">
+      <span>Tổng: <b id="total-count">8</b></span>
+      <span style="color: #4ade80;">Trống: <b id="avail-count">8</b></span>
+      <span style="color: #f87171;">Đang đỗ: <b id="occ-count">0</b></span>
+    </div>
+    <div id="slots-grid" class="slots-grid"></div>
+    <a href="/docs" target="_blank" class="api-link">Mở trang quản trị API (/docs) ↗</a>
+  </div>
+
+  <!-- Bảng điều khiển Camera cổng bên phải -->
+  <div id="right-panel" class="panel">
+    <h3 style="font-size: 16px; color: #fbbf24; margin-bottom: 10px;">CAMERA NHẬN DIỆN CỔNG</h3>
+    <input type="file" id="plate-file" accept="image/*" style="width: 100%; font-size: 13px; color: #cbd5e1;" />
+    <div class="btn-row">
+      <button id="btn-in">Xe Vào (Check-in)</button>
+      <button id="btn-out">Xe Ra (Check-out)</button>
+    </div>
+    <div id="status-box">Sẵn sàng kết nối Camera cổng...</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const SLOT_POSITIONS = {
+      A1: { x: -5.5, z: -7.5, rotY: Math.PI / 2 },
+      A2: { x: -5.5, z: -2.5, rotY: Math.PI / 2 },
+      A3: { x: -5.5, z: 2.5, rotY: Math.PI / 2 },
+      A4: { x: -5.5, z: 7.5, rotY: Math.PI / 2 },
+      A5: { x: 5.5, z: -7.5, rotY: -Math.PI / 2 },
+      A6: { x: 5.5, z: -2.5, rotY: -Math.PI / 2 },
+      A7: { x: 5.5, z: 2.5, rotY: -Math.PI / 2 },
+      A8: { x: 5.5, z: 7.5, rotY: -Math.PI / 2 },
+    };
+    const CAR_COLORS = [0x2563eb, 0xdc2626, 0xf8fafc, 0x475569, 0xd97706, 0x0d9488];
+
+    // Khởi tạo Scene 3D
+    const container = document.getElementById("canvas-container");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1120);
+    scene.fog = new THREE.FogExp2(0x0b1120, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 17, 21);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI / 2.15;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    dirLight.position.set(12, 24, 15);
+    scene.add(dirLight);
+
+    // Mặt sân bãi đỗ & vạch kẻ
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 28),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    const centerLine = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.25, 22),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+    );
+    centerLine.rotation.x = -Math.PI / 2;
+    centerLine.position.y = 0.01;
+    scene.add(centerLine);
+
+    function createTextSprite(text, bgColor = "#0f172a", textColor = "#38bdf8", w = 256, h = 80) {
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = bgColor;
+      ctx.beginPath(); ctx.roundRect(4, 4, w - 8, h - 8, 14); ctx.fill();
+      ctx.strokeStyle = textColor; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = textColor; ctx.font = "bold 34px Arial";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(text, w / 2, h / 2);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true }));
+      sprite.scale.set(2.8, 0.9, 1);
+      return sprite;
+    }
+
+    const slotBorders = {};
+    Object.entries(SLOT_POSITIONS).forEach(([code, pos]) => {
+      const mat = new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide });
+      const border = new THREE.Mesh(new THREE.RingGeometry(2.1, 2.35, 4), mat);
+      border.rotation.x = -Math.PI / 2;
+      border.rotation.z = Math.PI / 4;
+      border.position.set(pos.x, 0.02, pos.z);
+      scene.add(border);
+      slotBorders[code] = mat;
+
+      const label = createTextSprite(code, "#0f172a", "#e2e8f0", 140, 64);
+      label.scale.set(1.4, 0.65, 1);
+      label.position.set(pos.x > 0 ? pos.x + 2.8 : pos.x - 2.8, 0.6, pos.z);
+      scene.add(label);
+    });
+
+    // Trạm gác & Barie
+    const booth = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+    booth.position.set(-4.5, 1.3, 12);
+    scene.add(booth);
+
+    const gatePivot = new THREE.Group();
+    gatePivot.position.set(-3.2, 1.1, 12);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.16, 0.16), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+    arm.position.set(3.1, 0, 0);
+    gatePivot.add(arm);
+    scene.add(gatePivot);
+
+    let gateTargetAngle = 0;
+    function openBarrier() {
+      gateTargetAngle = Math.PI / 2.2;
+      setTimeout(() => { gateTargetAngle = 0; }, 3500);
+    }
+
+    function buildCarMesh(plate, colorHex) {
+      const group = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(2.1, 0.75, 4.2),
+        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.3, metalness: 0.4 })
+      );
+      body.position.y = 0.65;
+      group.add(body);
+
+      const cabin = new THREE.Mesh(
+        new THREE.BoxGeometry(1.75, 0.65, 2.3),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.15, metalness: 0.8 })
+      );
+      cabin.position.set(0, 1.3, -0.2);
+      group.add(cabin);
+
+      const wheelGeo = new THREE.CylinderGeometry(0.4, 0.4, 0.3, 16);
+      const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a });
+      [[-1.05, 0.4, 1.3], [1.05, 0.4, 1.3], [-1.05, 0.4, -1.3], [1.05, 0.4, -1.3]].forEach(([wx, wy, wz]) => {
+        const w = new THREE.Mesh(wheelGeo, wheelMat);
+        w.rotation.z = Math.PI / 2;
+        w.position.set(wx, wy, wz);
+        group.add(w);
+      });
+
+      const sprite = createTextSprite(plate || "XE ĐỖ", "#020617", "#4ade80", 300, 84);
+      sprite.position.set(0, 2.45, 0);
+      group.add(sprite);
+      return group;
+    }
+
+    const carsGroup = new THREE.Group();
+    scene.add(carsGroup);
+
+    function renderParkingData(data) {
+      document.getElementById("total-count").textContent = data.total_slots;
+      document.getElementById("avail-count").textContent = data.available_slots;
+      document.getElementById("occ-count").textContent = data.occupied_slots;
+
+      const grid = document.getElementById("slots-grid");
+      grid.innerHTML = "";
+      while (carsGroup.children.length > 0) carsGroup.remove(carsGroup.children[0]);
+
+      data.slots.forEach((slot, idx) => {
+        const card = document.createElement("div");
+        card.className = "slot-card" + (slot.is_occupied ? " occupied" : "");
+        card.innerHTML = `<b>${slot.slot_code}</b><div style="margin-top:2px;color:${slot.is_occupied ? "#fca5a5" : "#86efac"}">${slot.is_occupied ? slot.plate_number : "Trống"}</div>`;
+        grid.appendChild(card);
+
+        const pos = SLOT_POSITIONS[slot.slot_code];
+        if (pos && slotBorders[slot.slot_code]) {
+          slotBorders[slot.slot_code].color.setHex(slot.is_occupied ? 0xef4444 : 0x22c55e);
+        }
+        if (pos && slot.is_occupied) {
+          const car = buildCarMesh(slot.plate_number, CAR_COLORS[idx % CAR_COLORS.length]);
+          car.position.set(pos.x, 0, pos.z);
+          car.rotation.y = pos.rotY;
+          carsGroup.add(car);
+        }
+      });
+    }
+
+    // Kết nối WebSocket Real-time (Ngày 12)
+    function connectWebSocket() {
+      const ws = new WebSocket(`ws://${window.location.host}/ws/parking-status`);
+      ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        renderParkingData(data);
+      };
+      ws.onclose = () => setTimeout(connectWebSocket, 2000);
+    }
+
+    async function handleGate(direction) {
+      const fileInput = document.getElementById("plate-file");
+      const statusBox = document.getElementById("status-box");
+      const btnIn = document.getElementById("btn-in");
+      const btnOut = document.getElementById("btn-out");
+
+      if (!fileInput.files.length) {
+        statusBox.style.color = "#f87171";
+        statusBox.textContent = "Vui lòng chọn ảnh xe trước!";
+        return;
+      }
+
+      btnIn.disabled = btnOut.disabled = true;
+      statusBox.style.color = "#fbbf24";
+      statusBox.textContent = "AI đang quét biển số...";
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      formData.append("direction", direction);
+
+      try {
+        const res = await fetch("/api/v1/alpr/process-frame", {
+          method: "POST",
+          body: formData,
+        });
+        const result = await res.json();
+        if (!res.ok) {
+          statusBox.style.color = "#f87171";
+          statusBox.textContent = result.detail || "Không đọc được biển số.";
+        } else {
+          openBarrier();
+          statusBox.style.color = "#4ade80";
+          const act = result.parking_action;
+          statusBox.textContent = direction === "entry"
+            ? `XE VÀO: [${act.license_plate}] -> Xếp vào ô ${act.assigned_slot}`
+            : `XE RA: [${act.license_plate}] rời ô ${act.released_slot} | Phí: ${act.total_fee.toLocaleString()} VNĐ`;
+        }
+      } catch {
+        statusBox.style.color = "#f87171";
+        statusBox.textContent = "Lỗi kết nối Backend API.";
+      } finally {
+        btnIn.disabled = btnOut.disabled = false;
+      }
+    }
+
+    document.getElementById("btn-in").onclick = () => handleGate("entry");
+    document.getElementById("btn-out").onclick = () => handleGate("exit");
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      gatePivot.rotation.z += (gateTargetAngle - gatePivot.rotation.z) * 0.1;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    connectWebSocket();
+  </script>
+</body>
+</html>

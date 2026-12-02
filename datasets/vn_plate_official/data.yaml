@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['license_plate']
+
+roboflow:
+  workspace: project-xod55
+  project: vietnamese-license-plate-dataset
+  version: 5
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/project-xod55/vietnamese-license-plate-dataset/dataset/5

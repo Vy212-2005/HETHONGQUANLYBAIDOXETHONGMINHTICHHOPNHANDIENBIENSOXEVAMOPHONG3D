@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['Vietnam license-plate - v1 2023-02-13 9-39pm']
+
+roboflow:
+  workspace: biiii
+  project: vietnamese-license-plates-oiikw
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/biiii/vietnamese-license-plates-oiikw/dataset/2
