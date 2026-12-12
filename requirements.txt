@@ -1,0 +1,33 @@
+# Core Web Framework & Realtime
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+websockets>=13.0
+python-multipart>=0.0.12
+Jinja2>=3.1.0
+pydantic>=2.8.0
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.1
+
+# Database ORM (SQLite mặc định, sẵn sàng chuyển sang PostgreSQL)
+SQLAlchemy>=2.0.30
+psycopg2-binary>=2.9.9
+
+# AI / Computer Vision / LPR
+torch>=2.3.0
+torchvision>=0.18.0
+ultralytics>=8.3.0
+easyocr>=1.7.1
+opencv-python>=4.10.0
+pillow>=10.4.0
+numpy>=1.26.0
+
+# Dataset & Training Utilities
+kagglehub>=0.3.0
+gdown>=5.2.0
+PyYAML>=6.0.1
+pandas>=2.2.0
+
+# Security & Testing
+passlib[bcrypt]>=1.7.4
+pytest>=8.3.0
+httpx>=0.27.0

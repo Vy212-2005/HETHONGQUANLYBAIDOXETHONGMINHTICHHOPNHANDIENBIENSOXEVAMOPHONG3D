@@ -1,0 +1,925 @@
+{
+  "source_blend": "C:\\GRAND_RIVER_CENTER\\GRC_OPTION_B_FINAL_CANDIDATE.blend",
+  "object_count": 3590,
+  "mesh_count": 3553,
+  "all_bounds_blender": {
+    "min_x": -100.0,
+    "max_x": 315.0,
+    "min_y": -85.0,
+    "max_y": 170.0,
+    "min_z": -0.5,
+    "max_z": 18.6
+  },
+  "parking_bounds_blender": {
+    "min_x": 28.46,
+    "max_x": 171.54,
+    "min_y": 33.0,
+    "max_y": 117.0,
+    "min_z": 0.03,
+    "max_z": 8.45
+  },
+  "gates_sample": [
+    {
+      "name": "ALPR_Camera_Gate_A_IN",
+      "blender": [
+        98.74,
+        21.03,
+        2.65
+      ],
+      "threejs": [
+        98.74,
+        2.65,
+        -21.03
+      ]
+    },
+    {
+      "name": "ALPR_Camera_Gate_A_OUT",
+      "blender": [
+        101.26,
+        29.57,
+        2.65
+      ],
+      "threejs": [
+        101.26,
+        2.65,
+        -29.57
+      ]
+    },
+    {
+      "name": "ALPR_Camera_Gate_B_IN",
+      "blender": [
+        16.18,
+        70.76,
+        2.65
+      ],
+      "threejs": [
+        16.18,
+        2.65,
+        -70.76
+      ]
+    },
+    {
+      "name": "ALPR_Camera_Gate_B_OUT",
+      "blender": [
+        24.42,
+        79.74,
+        2.65
+      ],
+      "threejs": [
+        24.42,
+        2.65,
+        -79.74
+      ]
+    },
+    {
+      "name": "ALPR_Camera_Gate_C_IN",
+      "blender": [
+        183.82,
+        79.74,
+        2.65
+      ],
+      "threejs": [
+        183.82,
+        2.65,
+        -79.74
+      ]
+    },
+    {
+      "name": "ALPR_Camera_Gate_C_OUT",
+      "blender": [
+        175.58,
+        70.76,
+        2.65
+      ],
+      "threejs": [
+        175.58,
+        2.65,
+        -70.76
+      ]
+    },
+    {
+      "name": "ALPR_Pole_Gate_A_IN",
+      "blender": [
+        98.91,
+        21.0,
+        1.42
+      ],
+      "threejs": [
+        98.91,
+        1.42,
+        -21.0
+      ]
+    },
+    {
+      "name": "ALPR_Pole_Gate_A_OUT",
+      "blender": [
+        101.09,
+        29.6,
+        1.42
+      ],
+      "threejs": [
+        101.09,
+        1.42,
+        -29.6
+      ]
+    },
+    {
+      "name": "ALPR_Pole_Gate_B_IN",
+      "blender": [
+        16.15,
+        70.59,
+        1.42
+      ],
+      "threejs": [
+        16.15,
+        1.42,
+        -70.59
+      ]
+    },
+    {
+      "name": "ALPR_Pole_Gate_B_OUT",
+      "blender": [
+        24.45,
+        79.91,
+        1.42
+      ],
+      "threejs": [
+        24.45,
+        1.42,
+        -79.91
+      ]
+    },
+    {
+      "name": "ALPR_Pole_Gate_C_IN",
+      "blender": [
+        183.85,
+        79.91,
+        1.42
+      ],
+      "threejs": [
+        183.85,
+        1.42,
+        -79.91
+      ]
+    },
+    {
+      "name": "ALPR_Pole_Gate_C_OUT",
+      "blender": [
+        175.55,
+        70.59,
+        1.42
+      ],
+      "threejs": [
+        175.55,
+        1.42,
+        -70.59
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Gate_A_IN",
+      "blender": [
+        96.1,
+        25.3,
+        0.89
+      ],
+      "threejs": [
+        96.1,
+        0.89,
+        -25.3
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Gate_A_OUT",
+      "blender": [
+        103.9,
+        25.3,
+        0.89
+      ],
+      "threejs": [
+        103.9,
+        0.89,
+        -25.3
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Gate_B_IN",
+      "blender": [
+        20.3,
+        71.35,
+        0.89
+      ],
+      "threejs": [
+        20.3,
+        0.89,
+        -71.35
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Gate_B_OUT",
+      "blender": [
+        20.3,
+        79.15,
+        0.89
+      ],
+      "threejs": [
+        20.3,
+        0.89,
+        -79.15
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Gate_C_IN",
+      "blender": [
+        179.7,
+        79.15,
+        0.89
+      ],
+      "threejs": [
+        179.7,
+        0.89,
+        -79.15
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Gate_C_OUT",
+      "blender": [
+        179.7,
+        71.35,
+        0.89
+      ],
+      "threejs": [
+        179.7,
+        0.89,
+        -71.35
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Tip_Gate_A_IN",
+      "blender": [
+        97.86,
+        25.3,
+        0.89
+      ],
+      "threejs": [
+        97.86,
+        0.89,
+        -25.3
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Tip_Gate_A_OUT",
+      "blender": [
+        102.14,
+        25.3,
+        0.89
+      ],
+      "threejs": [
+        102.14,
+        0.89,
+        -25.3
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Tip_Gate_B_IN",
+      "blender": [
+        20.3,
+        73.11,
+        0.89
+      ],
+      "threejs": [
+        20.3,
+        0.89,
+        -73.11
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Tip_Gate_B_OUT",
+      "blender": [
+        20.3,
+        77.39,
+        0.89
+      ],
+      "threejs": [
+        20.3,
+        0.89,
+        -77.39
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Tip_Gate_C_IN",
+      "blender": [
+        179.7,
+        77.39,
+        0.89
+      ],
+      "threejs": [
+        179.7,
+        0.89,
+        -77.39
+      ]
+    },
+    {
+      "name": "Barrier_Arm_Tip_Gate_C_OUT",
+      "blender": [
+        179.7,
+        73.11,
+        0.89
+      ],
+      "threejs": [
+        179.7,
+        0.89,
+        -73.11
+      ]
+    },
+    {
+      "name": "Barrier_Cabinet_Gate_A_IN",
+      "blender": [
+        95.1,
+        25.3,
+        0.59
+      ],
+      "threejs": [
+        95.1,
+        0.59,
+        -25.3
+      ]
+    },
+    {
+      "name": "Barrier_Cabinet_Gate_A_OUT",
+      "blender": [
+        104.9,
+        25.3,
+        0.59
+      ],
+      "threejs": [
+        104.9,
+        0.59,
+        -25.3
+      ]
+    },
+    {
+      "name": "Barrier_Cabinet_Gate_B_IN",
+      "blender": [
+        20.3,
+        70.35,
+        0.59
+      ],
+      "threejs": [
+        20.3,
+        0.59,
+        -70.35
+      ]
+    },
+    {
+      "name": "Barrier_Cabinet_Gate_B_OUT",
+      "blender": [
+        20.3,
+        80.15,
+        0.59
+      ],
+      "threejs": [
+        20.3,
+        0.59,
+        -80.15
+      ]
+    },
+    {
+      "name": "Barrier_Cabinet_Gate_C_IN",
+      "blender": [
+        179.7,
+        80.15,
+        0.59
+      ],
+      "threejs": [
+        179.7,
+        0.59,
+        -80.15
+      ]
+    },
+    {
+      "name": "Barrier_Cabinet_Gate_C_OUT",
+      "blender": [
+        179.7,
+        70.35,
+        0.59
+      ],
+      "threejs": [
+        179.7,
+        0.59,
+        -70.35
+      ]
+    }
+  ],
+  "ev_objects_sample": [
+    {
+      "name": "EV_Bay_01_GreenSurface",
+      "blender": [
+        57.55,
+        18.25,
+        0.16
+      ],
+      "threejs": [
+        57.55,
+        0.16,
+        -18.25
+      ],
+      "size": [
+        2.76,
+        5.36
+      ]
+    },
+    {
+      "name": "EV_Bay_01_Line_N",
+      "blender": [
+        57.55,
+        21.0,
+        0.16
+      ],
+      "threejs": [
+        57.55,
+        0.16,
+        -21.0
+      ],
+      "size": [
+        3.02,
+        0.12
+      ]
+    },
+    {
+      "name": "EV_Bay_01_Line_S",
+      "blender": [
+        57.55,
+        15.5,
+        0.16
+      ],
+      "threejs": [
+        57.55,
+        0.16,
+        -15.5
+      ],
+      "size": [
+        3.02,
+        0.12
+      ]
+    },
+    {
+      "name": "EV_Bay_01_Line_W",
+      "blender": [
+        56.1,
+        18.25,
+        0.16
+      ],
+      "threejs": [
+        56.1,
+        0.16,
+        -18.25
+      ],
+      "size": [
+        0.12,
+        5.5
+      ]
+    },
+    {
+      "name": "EV_Bay_01_Stencil_Bolt",
+      "blender": [
+        57.55,
+        18.85,
+        0.16
+      ],
+      "threejs": [
+        57.55,
+        0.16,
+        -18.85
+      ],
+      "size": [
+        0.49,
+        1.04
+      ]
+    },
+    {
+      "name": "EV_Bay_01_Stencil_EV",
+      "blender": [
+        57.59,
+        17.39,
+        0.16
+      ],
+      "threejs": [
+        57.59,
+        0.16,
+        -17.39
+      ],
+      "size": [
+        1.23,
+        0.79
+      ]
+    },
+    {
+      "name": "EV_Bay_01_WheelStop",
+      "blender": [
+        57.55,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        57.55,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        1.85,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_01_WheelStopBand_10",
+      "blender": [
+        57.55,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        57.55,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_01_WheelStopBand_15",
+      "blender": [
+        58.13,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        58.13,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_01_WheelStopBand_4",
+      "blender": [
+        56.97,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        56.97,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_02_GreenSurface",
+      "blender": [
+        60.65,
+        18.25,
+        0.16
+      ],
+      "threejs": [
+        60.65,
+        0.16,
+        -18.25
+      ],
+      "size": [
+        2.76,
+        5.36
+      ]
+    },
+    {
+      "name": "EV_Bay_02_Line_N",
+      "blender": [
+        60.65,
+        21.0,
+        0.16
+      ],
+      "threejs": [
+        60.65,
+        0.16,
+        -21.0
+      ],
+      "size": [
+        3.02,
+        0.12
+      ]
+    },
+    {
+      "name": "EV_Bay_02_Line_S",
+      "blender": [
+        60.65,
+        15.5,
+        0.16
+      ],
+      "threejs": [
+        60.65,
+        0.16,
+        -15.5
+      ],
+      "size": [
+        3.02,
+        0.12
+      ]
+    },
+    {
+      "name": "EV_Bay_02_Line_W",
+      "blender": [
+        59.2,
+        18.25,
+        0.16
+      ],
+      "threejs": [
+        59.2,
+        0.16,
+        -18.25
+      ],
+      "size": [
+        0.12,
+        5.5
+      ]
+    },
+    {
+      "name": "EV_Bay_02_Stencil_Bolt",
+      "blender": [
+        60.65,
+        18.85,
+        0.16
+      ],
+      "threejs": [
+        60.65,
+        0.16,
+        -18.85
+      ],
+      "size": [
+        0.49,
+        1.04
+      ]
+    },
+    {
+      "name": "EV_Bay_02_Stencil_EV",
+      "blender": [
+        60.69,
+        17.39,
+        0.16
+      ],
+      "threejs": [
+        60.69,
+        0.16,
+        -17.39
+      ],
+      "size": [
+        1.23,
+        0.79
+      ]
+    },
+    {
+      "name": "EV_Bay_02_WheelStop",
+      "blender": [
+        60.65,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        60.65,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        1.85,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_02_WheelStopBand_10",
+      "blender": [
+        60.65,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        60.65,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_02_WheelStopBand_15",
+      "blender": [
+        61.23,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        61.23,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_02_WheelStopBand_4",
+      "blender": [
+        60.07,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        60.07,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_03_GreenSurface",
+      "blender": [
+        63.75,
+        18.25,
+        0.16
+      ],
+      "threejs": [
+        63.75,
+        0.16,
+        -18.25
+      ],
+      "size": [
+        2.76,
+        5.36
+      ]
+    },
+    {
+      "name": "EV_Bay_03_Line_N",
+      "blender": [
+        63.75,
+        21.0,
+        0.16
+      ],
+      "threejs": [
+        63.75,
+        0.16,
+        -21.0
+      ],
+      "size": [
+        3.02,
+        0.12
+      ]
+    },
+    {
+      "name": "EV_Bay_03_Line_S",
+      "blender": [
+        63.75,
+        15.5,
+        0.16
+      ],
+      "threejs": [
+        63.75,
+        0.16,
+        -15.5
+      ],
+      "size": [
+        3.02,
+        0.12
+      ]
+    },
+    {
+      "name": "EV_Bay_03_Line_W",
+      "blender": [
+        62.3,
+        18.25,
+        0.16
+      ],
+      "threejs": [
+        62.3,
+        0.16,
+        -18.25
+      ],
+      "size": [
+        0.12,
+        5.5
+      ]
+    },
+    {
+      "name": "EV_Bay_03_Stencil_Bolt",
+      "blender": [
+        63.75,
+        18.85,
+        0.16
+      ],
+      "threejs": [
+        63.75,
+        0.16,
+        -18.85
+      ],
+      "size": [
+        0.49,
+        1.04
+      ]
+    },
+    {
+      "name": "EV_Bay_03_Stencil_EV",
+      "blender": [
+        63.79,
+        17.39,
+        0.16
+      ],
+      "threejs": [
+        63.79,
+        0.16,
+        -17.39
+      ],
+      "size": [
+        1.23,
+        0.79
+      ]
+    },
+    {
+      "name": "EV_Bay_03_WheelStop",
+      "blender": [
+        63.75,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        63.75,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        1.85,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_03_WheelStopBand_10",
+      "blender": [
+        63.75,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        63.75,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_03_WheelStopBand_15",
+      "blender": [
+        64.33,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        64.33,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    },
+    {
+      "name": "EV_Bay_03_WheelStopBand_4",
+      "blender": [
+        63.17,
+        20.38,
+        0.26
+      ],
+      "threejs": [
+        63.17,
+        0.26,
+        -20.38
+      ],
+      "size": [
+        0.24,
+        0.16
+      ]
+    }
+  ]
+}

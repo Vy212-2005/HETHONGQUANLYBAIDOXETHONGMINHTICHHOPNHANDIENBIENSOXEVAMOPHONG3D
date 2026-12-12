@@ -1,0 +1,62 @@
+{
+  "hardware": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "dataset_yaml": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\data.yaml",
+  "v1_baseline": {
+    "version": "v1_yolo11n_baseline",
+    "weight_path": "C:\\SmartParking\\weights\\v1_yolo11n_baseline.pt",
+    "params_millions": 2.61,
+    "size_mb": 5.23,
+    "val": {
+      "precision": 0.958,
+      "recall": 0.9492,
+      "f1": 0.9536,
+      "map50": 0.9848,
+      "map50_95": 0.7036,
+      "map50_plate_1line": 0.9887,
+      "map50_plate_2line": 0.9809,
+      "inference_ms": 3.25,
+      "fps": 307.7
+    },
+    "test": {
+      "precision": 0.9787,
+      "recall": 0.9388,
+      "f1": 0.9583,
+      "map50": 0.9877,
+      "map50_95": 0.7024,
+      "map50_plate_1line": 0.9892,
+      "map50_plate_2line": 0.9863,
+      "inference_ms": 2.9,
+      "fps": 344.5
+    }
+  },
+  "v2_finetuned": {
+    "version": "v2_yolo11s_finetuned",
+    "weight_path": "C:\\SmartParking\\weights\\v2_yolo11s_finetuned.pt",
+    "params_millions": 9.43,
+    "size_mb": 18.27,
+    "val": {
+      "precision": 0.9503,
+      "recall": 0.9545,
+      "f1": 0.9524,
+      "map50": 0.9872,
+      "map50_95": 0.7063,
+      "map50_plate_1line": 0.9898,
+      "map50_plate_2line": 0.9847,
+      "inference_ms": 5.69,
+      "fps": 175.8
+    },
+    "test": {
+      "precision": 0.9564,
+      "recall": 0.9635,
+      "f1": 0.96,
+      "map50": 0.9893,
+      "map50_95": 0.704,
+      "map50_plate_1line": 0.9917,
+      "map50_plate_2line": 0.9869,
+      "inference_ms": 5.72,
+      "fps": 174.8
+    }
+  },
+  "selected_production_model": "v2_yolo11s_finetuned",
+  "production_weight_path": "C:\\SmartParking\\weights\\lpr_best.pt"
+}

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Dữ liệu ảnh dung lượng lớn (tải lại bằng scripts/download_datasets.py & prepare_dataset_g22.py)
+data/datasets/
+data/captures/
+data/*.db
+
+# Thư mục log huấn luyện nặng của Ultralytics
+runs/
+
+# Trọng số gốc tải từ Ultralytics (giữ lại lpr_best.pt và 2 bản v1/v2)
+weights/yolo11n.pt
+weights/yolo11s.pt
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

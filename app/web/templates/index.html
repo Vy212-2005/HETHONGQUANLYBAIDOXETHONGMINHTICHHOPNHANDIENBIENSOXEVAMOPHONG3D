@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <!-- Import Map cho Three.js ES Modules (hỗ trợ GLB/GLTF/OBJ/FBX/STL + OrbitControls) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- THANH ĐỈNH ĐIỀU KHIỂN -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>GRAND RIVER CENTER — SMART PARKING 3D</h1>
+        <span class="subtitle">AI Nhận diện Biển số (ALPR) · SQLAlchemy DB · WebSocket Digital Twin</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="ai-badge" class="badge badge-info">AI: Đang kiểm tra...</span>
+      <span id="ws-badge" class="badge badge-warn">WebSocket: Đang kết nối...</span>
+      <span id="model-badge" class="badge badge-info">3D Model: Đang quét...</span>
+      <a href="/docs" target="_blank" class="btn btn-outline btn-sm">Swagger API (/docs)</a>
+    </div>
+  </header>
+
+  <!-- HÀNG KPI THỜI GIAN THỰC -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng số ô đỗ</div>
+      <div class="kpi-value" id="kpi-total">0</div>
+    </div>
+    <div class="kpi-card kpi-green">
+      <div class="kpi-label">Ô trống sẵn sàng</div>
+      <div class="kpi-value" id="kpi-available">0</div>
+    </div>
+    <div class="kpi-card kpi-red">
+      <div class="kpi-label">Đang có xe đỗ</div>
+      <div class="kpi-value" id="kpi-occupied">0</div>
+    </div>
+    <div class="kpi-card kpi-blue">
+      <div class="kpi-label">Tỷ lệ lấp đầy</div>
+      <div class="kpi-value" id="kpi-rate">0%</div>
+    </div>
+    <div class="kpi-card kpi-amber">
+      <div class="kpi-label">Doanh thu hôm nay</div>
+      <div class="kpi-value" id="kpi-revenue">0 đ</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Độ tin cậy AI (TB)</div>
+      <div class="kpi-value" id="kpi-conf">0%</div>
+    </div>
+  </section>
+
+  <!-- KHÔNG GIAN LÀM VIỆC CHÍNH: TRÁI = MÔ PHỎNG 3D, PHẢI = ĐIỀU KHIỂN LPR & LUỒNG DỮ LIỆU -->
+  <main class="workspace">
+    <!-- KHUNG 3D DIGITAL TWIN (GRAND_RIVER_CENTER) -->
+    <section class="panel panel-3d">
+      <div class="panel-header">
+        <h2>Mô phỏng 3D Digital Twin (<code>GRAND_RIVER_CENTER</code>)</h2>
+        <div class="toolbar-3d">
+          <label class="btn btn-primary btn-sm upload-label">
+            Tải file GRAND_RIVER_CENTER
+            <input type="file" id="model-upload-input" accept=".glb,.gltf,.fbx,.obj,.stl,.mtl" hidden />
+          </label>
+          <button id="btn-calibrate-toggle" class="btn btn-outline btn-sm">Hiệu chỉnh tọa độ ô 3D: TẮT</button>
+          <button id="btn-reset-cam" class="btn btn-outline btn-sm">Đặt lại góc nhìn</button>
+        </div>
+      </div>
+
+      <!-- Thanh chọn góc nhìn & Cutaway từng tầng P1–P3 của GRAND_RIVER_CENTER -->
+      <div class="floor-bar">
+        <button class="btn btn-primary btn-sm floor-btn" data-floor="ALL">Toàn khuôn viên</button>
+        <button class="btn btn-outline btn-sm floor-btn" data-floor="GARAGE">Khối bãi xe P1–P3</button>
+        <button class="btn btn-outline btn-sm floor-btn" data-floor="P1">Tầng P1 (Cutaway)</button>
+        <button class="btn btn-outline btn-sm floor-btn" data-floor="P2">Tầng P2 (Cutaway)</button>
+        <button class="btn btn-outline btn-sm floor-btn" data-floor="P3">Tầng P3 (Mái)</button>
+        <button class="btn btn-outline btn-sm floor-btn" data-floor="EV">Khu sạc EV & Gate A</button>
+        <button class="btn btn-outline btn-sm floor-btn" data-floor="MALL">Mặt tiền TTTM</button>
+      </div>
+
+      <!-- Thanh hiệu chỉnh tọa độ khi bật chế độ Calibrate -->
+      <div id="calibrate-bar" class="calibrate-bar hidden">
+        <span>Chọn ô cần gắn vị trí lên mô hình 3D:</span>
+        <select id="calibrate-slot-select"></select>
+        <button id="btn-rotate-slot" class="btn btn-outline btn-sm">Xoay 45°</button>
+        <span class="hint">Click chuột trái lên mặt sàn 3D để lưu tọa độ (x, y, z) vào Database.</span>
+      </div>
+
+      <!-- Canvas Three.js -->
+      <div id="canvas-3d-container" class="canvas-3d-container">
+        <div id="slot-tooltip" class="slot-tooltip hidden"></div>
+        <div class="legend-3d">
+          <span><i class="dot dot-green"></i> Trống</span>
+          <span><i class="dot dot-red"></i> Đã đỗ</span>
+          <span><i class="dot dot-yellow"></i> Đặt trước</span>
+          <span><i class="dot dot-gray"></i> Bảo trì</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: ĐIỀU KHIỂN CỔNG AI LPR + LUỒNG DỮ LIỆU + LỊCH SỬ -->
+    <aside class="sidebar">
+      <!-- PANEL 1: CHECK-IN / CHECK-OUT AI LPR -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Kiểm soát Cổng Vào / Ra (AI YOLO11s + OCR)</h2>
+        </div>
+
+        <!-- Bộ chuyển 4 nguồn đầu vào cho Demo & Vận hành thực tế -->
+        <div class="mode-tabs">
+          <button class="tab-btn active" data-tab="upload">Tải ảnh</button>
+          <button class="tab-btn" data-tab="webcam">Webcam Live</button>
+          <button class="tab-btn" data-tab="demo">Ảnh Bãi Xe Thật</button>
+          <button class="tab-btn" data-tab="rtsp">Camera RTSP</button>
+        </div>
+
+        <!-- TAB 1: UPLOAD ẢNH -->
+        <div id="tab-upload" class="tab-pane">
+          <div class="form-row">
+            <label>Chọn ảnh xe / biển số từ máy:</label>
+            <input type="file" id="lpr-image-input" accept="image/*" />
+          </div>
+        </div>
+
+        <!-- TAB 2: WEBCAM REAL-TIME + OVERLAY BOUNDING BOX -->
+        <div id="tab-webcam" class="tab-pane hidden">
+          <div class="webcam-stage">
+            <video id="webcam-video" autoplay playsinline muted></video>
+            <canvas id="webcam-overlay"></canvas>
+            <div id="webcam-status" class="webcam-pill">Camera đang tắt</div>
+          </div>
+          <div class="btn-group">
+            <button id="btn-webcam-toggle" class="btn btn-primary btn-sm">Bật Webcam</button>
+            <button id="btn-webcam-scan" class="btn btn-outline btn-sm">Chụp & Quét AI</button>
+            <button id="btn-webcam-auto" class="btn btn-outline btn-sm">Tự động quét: TẮT</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: BỘ ẢNH CAMERA BÃI XE THẬT TỪ TẬP TEST (DEMO NHANH) -->
+        <div id="tab-demo" class="tab-pane hidden">
+          <div class="form-row">
+            <label>Chọn ảnh camera bãi xe Việt Nam thực tế (tập Test 826 ảnh):</label>
+            <select id="demo-sample-select">
+              <option value="">Đang tải danh sách ảnh mẫu...</option>
+            </select>
+          </div>
+          <div class="demo-thumb-row">
+            <img id="demo-sample-thumb" class="demo-thumb hidden" alt="Ảnh bãi xe thực tế" />
+            <button id="btn-demo-scan" class="btn btn-primary btn-sm">Quét AI trên ảnh này</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: CAMERA RTSP / IP -->
+        <div id="tab-rtsp" class="tab-pane hidden">
+          <div class="form-row">
+            <label>Đường dẫn RTSP hoặc chỉ số USB Camera (VD: 0 hoặc rtsp://...):</label>
+            <div class="rtsp-row">
+              <input type="text" id="input-rtsp-url" value="0" placeholder="rtsp://admin:pass@192.168.1.10:554/stream" />
+              <button id="btn-rtsp-scan" class="btn btn-primary btn-sm">Chụp & Quét</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Biển số xe (Hoặc AI tự điền):</label>
+            <input type="text" id="input-plate" placeholder="VD: 30A-123.45" />
+          </div>
+          <div class="form-row">
+            <label>Loại phương tiện:</label>
+            <select id="input-vehicle-type">
+              <option value="CAR">Ô tô (CAR)</option>
+              <option value="MOTORBIKE">Xe máy (MOTORBIKE)</option>
+              <option value="TRUCK">Xe tải (TRUCK)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Cổng kiểm soát ALPR (Gate A / B / C thực tế):</label>
+          <select id="input-gate">
+            <option value="A">Gate A — Cổng Nam (Gần khu EV)</option>
+            <option value="B">Gate B — Cổng Tây</option>
+            <option value="C">Gate C — Cổng Đông (Hướng TTTM)</option>
+          </select>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-ai-scan" class="btn btn-outline">1. Quét AI LPR</button>
+          <button id="btn-checkin" class="btn btn-success">2. Xe VÀO (Check-in)</button>
+          <button id="btn-checkout" class="btn btn-danger">3. Xe RA (Check-out)</button>
+        </div>
+
+        <!-- Khung xem trước ảnh đã khoanh vùng biển số -->
+        <div id="lpr-preview-box" class="lpr-preview hidden">
+          <img id="lpr-preview-img" alt="Ảnh nhận diện biển số" />
+          <div id="lpr-preview-meta" class="lpr-meta"></div>
+        </div>
+
+        <div id="action-alert" class="alert hidden"></div>
+      </div>
+
+      <!-- PANEL 2: INSPECTOR THEO DÕI LUỒNG DỮ LIỆU THỜI GIAN THỰC -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Luồng dữ liệu thời gian thực (Data Flow Trace)</h2>
+        </div>
+        <ol id="dataflow-list" class="dataflow-list">
+          <li class="muted">Thực hiện Check-in hoặc Check-out để xem dữ liệu đi qua các tầng AI → DB → WebSocket → 3D...</li>
+        </ol>
+      </div>
+
+      <!-- PANEL 3: PHIÊN GỬI XE ĐANG HOẠT ĐỘNG -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Xe đang gửi trong bãi (<span id="active-count">0</span>)</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ô</th>
+                <th>Biển số</th>
+                <th>Hạng</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="active-sessions-body">
+              <tr><td colspan="4" class="muted center">Chưa có xe đang gửi</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/js/dashboard.js"></script>
+</body>
+</html>

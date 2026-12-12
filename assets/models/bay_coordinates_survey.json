@@ -1,0 +1,4746 @@
+{
+  "p1_cars": [
+    {
+      "name": "Bay_P1_Zone_A_Car_01",
+      "cx": 29.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_02",
+      "cx": 32.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_03",
+      "cx": 34.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_04",
+      "cx": 37.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_05",
+      "cx": 39.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_06",
+      "cx": 42.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_07",
+      "cx": 45.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_08",
+      "cx": 48.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_09",
+      "cx": 50.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_10",
+      "cx": 53.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_11",
+      "cx": 55.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_12",
+      "cx": 58.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_13",
+      "cx": 61.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_14",
+      "cx": 64.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_15",
+      "cx": 66.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_16",
+      "cx": 69.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_17",
+      "cx": 71.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_18",
+      "cx": 74.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_19",
+      "cx": 77.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_20",
+      "cx": 80.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_21",
+      "cx": 82.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_22",
+      "cx": 85.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_23",
+      "cx": 87.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_24",
+      "cx": 90.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_25",
+      "cx": 29.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_26",
+      "cx": 32.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_27",
+      "cx": 34.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_28",
+      "cx": 37.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_29",
+      "cx": 39.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_30",
+      "cx": 42.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_31",
+      "cx": 45.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_32",
+      "cx": 48.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_33",
+      "cx": 50.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_34",
+      "cx": 53.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_35",
+      "cx": 55.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_A_Car_36",
+      "cx": 58.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_01",
+      "cx": 109.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_02",
+      "cx": 112.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_03",
+      "cx": 114.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_04",
+      "cx": 117.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_05",
+      "cx": 119.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_06",
+      "cx": 122.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_07",
+      "cx": 125.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_08",
+      "cx": 128.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_09",
+      "cx": 130.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_10",
+      "cx": 133.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_11",
+      "cx": 135.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_12",
+      "cx": 138.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_13",
+      "cx": 141.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_14",
+      "cx": 144.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_15",
+      "cx": 146.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_16",
+      "cx": 149.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_17",
+      "cx": 151.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_18",
+      "cx": 154.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_19",
+      "cx": 157.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_20",
+      "cx": 160.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_21",
+      "cx": 162.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_22",
+      "cx": 165.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_23",
+      "cx": 167.75,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_24",
+      "cx": 170.25,
+      "cy": 87.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_25",
+      "cx": 109.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_26",
+      "cx": 112.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_27",
+      "cx": 114.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_28",
+      "cx": 117.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_29",
+      "cx": 119.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_30",
+      "cx": 122.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_31",
+      "cx": 125.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_32",
+      "cx": 128.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_33",
+      "cx": 130.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_34",
+      "cx": 133.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_35",
+      "cx": 135.75,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_B_Car_36",
+      "cx": 138.25,
+      "cy": 114.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_01",
+      "cx": 29.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_02",
+      "cx": 32.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_03",
+      "cx": 34.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_04",
+      "cx": 37.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_05",
+      "cx": 39.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_06",
+      "cx": 42.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_07",
+      "cx": 45.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_08",
+      "cx": 48.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_09",
+      "cx": 50.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_10",
+      "cx": 53.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_11",
+      "cx": 55.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_12",
+      "cx": 58.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_13",
+      "cx": 61.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_14",
+      "cx": 64.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_15",
+      "cx": 66.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_16",
+      "cx": 69.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_17",
+      "cx": 71.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_18",
+      "cx": 74.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_19",
+      "cx": 77.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_20",
+      "cx": 80.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_21",
+      "cx": 82.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_22",
+      "cx": 85.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_23",
+      "cx": 87.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_C_Car_24",
+      "cx": 90.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_01",
+      "cx": 109.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_02",
+      "cx": 112.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_03",
+      "cx": 114.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_04",
+      "cx": 117.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_05",
+      "cx": 119.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_06",
+      "cx": 122.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_07",
+      "cx": 125.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_08",
+      "cx": 128.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_09",
+      "cx": 130.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_10",
+      "cx": 133.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_11",
+      "cx": 135.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_12",
+      "cx": 138.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_13",
+      "cx": 141.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_14",
+      "cx": 144.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_15",
+      "cx": 146.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_16",
+      "cx": 149.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_17",
+      "cx": 151.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_18",
+      "cx": 154.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_19",
+      "cx": 157.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_20",
+      "cx": 160.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_21",
+      "cx": 162.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_22",
+      "cx": 165.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_23",
+      "cx": 167.75,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P1_Zone_D_Car_24",
+      "cx": 170.25,
+      "cy": 35.5,
+      "z_top": 0.05,
+      "dx": 2.42,
+      "dy": 4.92
+    }
+  ],
+  "p1_bikes": [
+    {
+      "name": "Bay_P1_Zone_C_Bike_01",
+      "cx": 30.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_02",
+      "cx": 31.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_03",
+      "cx": 32.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_04",
+      "cx": 33.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_05",
+      "cx": 34.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_06",
+      "cx": 35.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_07",
+      "cx": 36.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_08",
+      "cx": 37.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_09",
+      "cx": 38.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_10",
+      "cx": 39.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_11",
+      "cx": 40.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_12",
+      "cx": 41.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_13",
+      "cx": 46.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_14",
+      "cx": 47.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_15",
+      "cx": 48.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_16",
+      "cx": 49.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_17",
+      "cx": 50.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_18",
+      "cx": 51.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_19",
+      "cx": 52.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_20",
+      "cx": 53.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_21",
+      "cx": 54.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_22",
+      "cx": 55.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_23",
+      "cx": 56.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_24",
+      "cx": 57.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_25",
+      "cx": 62.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_26",
+      "cx": 63.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_27",
+      "cx": 64.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_28",
+      "cx": 65.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_29",
+      "cx": 66.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_30",
+      "cx": 67.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_31",
+      "cx": 68.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_32",
+      "cx": 69.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_33",
+      "cx": 70.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_34",
+      "cx": 71.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_35",
+      "cx": 72.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_36",
+      "cx": 73.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_37",
+      "cx": 78.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_38",
+      "cx": 79.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_39",
+      "cx": 80.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_40",
+      "cx": 81.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_41",
+      "cx": 82.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_42",
+      "cx": 83.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_43",
+      "cx": 84.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_44",
+      "cx": 85.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_45",
+      "cx": 86.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_46",
+      "cx": 87.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_47",
+      "cx": 88.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_48",
+      "cx": 89.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_49",
+      "cx": 30.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_50",
+      "cx": 31.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_51",
+      "cx": 32.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_52",
+      "cx": 33.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_53",
+      "cx": 34.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_54",
+      "cx": 35.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_55",
+      "cx": 36.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_56",
+      "cx": 37.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_57",
+      "cx": 38.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_58",
+      "cx": 39.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_59",
+      "cx": 40.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_60",
+      "cx": 41.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_61",
+      "cx": 46.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_62",
+      "cx": 47.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_63",
+      "cx": 48.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_64",
+      "cx": 49.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_65",
+      "cx": 50.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_66",
+      "cx": 51.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_67",
+      "cx": 52.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_68",
+      "cx": 53.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_69",
+      "cx": 54.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_70",
+      "cx": 55.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_71",
+      "cx": 56.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_72",
+      "cx": 57.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_73",
+      "cx": 62.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_74",
+      "cx": 63.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_75",
+      "cx": 64.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_76",
+      "cx": 65.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_77",
+      "cx": 66.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_78",
+      "cx": 67.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_79",
+      "cx": 68.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_80",
+      "cx": 69.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_81",
+      "cx": 70.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_82",
+      "cx": 71.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_83",
+      "cx": 72.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_84",
+      "cx": 73.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_85",
+      "cx": 78.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_86",
+      "cx": 79.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_87",
+      "cx": 80.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_88",
+      "cx": 81.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_89",
+      "cx": 82.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_90",
+      "cx": 83.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_91",
+      "cx": 84.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_92",
+      "cx": 85.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_93",
+      "cx": 86.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_94",
+      "cx": 87.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_95",
+      "cx": 88.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_C_Bike_96",
+      "cx": 89.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_01",
+      "cx": 110.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_02",
+      "cx": 111.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_03",
+      "cx": 112.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_04",
+      "cx": 113.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_05",
+      "cx": 114.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_06",
+      "cx": 115.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_07",
+      "cx": 116.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_08",
+      "cx": 117.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_09",
+      "cx": 118.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_10",
+      "cx": 119.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_11",
+      "cx": 120.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_12",
+      "cx": 121.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_13",
+      "cx": 126.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_14",
+      "cx": 127.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_15",
+      "cx": 128.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_16",
+      "cx": 129.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_17",
+      "cx": 130.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_18",
+      "cx": 131.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_19",
+      "cx": 132.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_20",
+      "cx": 133.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_21",
+      "cx": 134.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_22",
+      "cx": 135.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_23",
+      "cx": 136.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_24",
+      "cx": 137.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_25",
+      "cx": 142.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_26",
+      "cx": 143.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_27",
+      "cx": 144.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_28",
+      "cx": 145.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_29",
+      "cx": 146.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_30",
+      "cx": 147.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_31",
+      "cx": 148.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_32",
+      "cx": 149.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_33",
+      "cx": 150.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_34",
+      "cx": 151.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_35",
+      "cx": 152.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_36",
+      "cx": 153.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_37",
+      "cx": 158.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_38",
+      "cx": 159.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_39",
+      "cx": 160.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_40",
+      "cx": 161.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_41",
+      "cx": 162.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_42",
+      "cx": 163.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_43",
+      "cx": 164.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_44",
+      "cx": 165.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_45",
+      "cx": 166.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_46",
+      "cx": 167.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_47",
+      "cx": 168.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_48",
+      "cx": 169.5,
+      "cy": 45.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_49",
+      "cx": 110.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_50",
+      "cx": 111.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_51",
+      "cx": 112.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_52",
+      "cx": 113.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_53",
+      "cx": 114.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_54",
+      "cx": 115.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_55",
+      "cx": 116.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_56",
+      "cx": 117.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_57",
+      "cx": 118.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_58",
+      "cx": 119.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_59",
+      "cx": 120.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_60",
+      "cx": 121.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_61",
+      "cx": 126.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_62",
+      "cx": 127.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_63",
+      "cx": 128.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_64",
+      "cx": 129.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_65",
+      "cx": 130.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_66",
+      "cx": 131.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_67",
+      "cx": 132.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_68",
+      "cx": 133.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_69",
+      "cx": 134.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_70",
+      "cx": 135.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_71",
+      "cx": 136.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_72",
+      "cx": 137.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_73",
+      "cx": 142.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_74",
+      "cx": 143.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_75",
+      "cx": 144.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_76",
+      "cx": 145.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_77",
+      "cx": 146.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_78",
+      "cx": 147.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_79",
+      "cx": 148.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_80",
+      "cx": 149.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_81",
+      "cx": 150.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_82",
+      "cx": 151.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_83",
+      "cx": 152.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_84",
+      "cx": 153.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_85",
+      "cx": 158.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_86",
+      "cx": 159.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_87",
+      "cx": 160.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_88",
+      "cx": 161.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_89",
+      "cx": 162.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_90",
+      "cx": 163.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_91",
+      "cx": 164.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_92",
+      "cx": 165.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_93",
+      "cx": 166.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_94",
+      "cx": 167.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_95",
+      "cx": 168.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    },
+    {
+      "name": "Bay_P1_Zone_D_Bike_96",
+      "cx": 169.5,
+      "cy": 52.5,
+      "z_top": 0.05,
+      "dx": 0.94,
+      "dy": 1.94
+    }
+  ],
+  "p2_cars": [
+    {
+      "name": "Bay_P2_Zone_A_Car_01",
+      "cx": 29.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_02",
+      "cx": 32.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_03",
+      "cx": 34.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_04",
+      "cx": 37.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_05",
+      "cx": 39.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_06",
+      "cx": 42.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_07",
+      "cx": 45.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_08",
+      "cx": 48.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_09",
+      "cx": 50.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_10",
+      "cx": 53.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_11",
+      "cx": 55.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_12",
+      "cx": 58.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_13",
+      "cx": 61.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_14",
+      "cx": 64.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_15",
+      "cx": 66.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_16",
+      "cx": 69.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_17",
+      "cx": 71.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_18",
+      "cx": 74.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_19",
+      "cx": 77.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_20",
+      "cx": 80.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_21",
+      "cx": 82.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_22",
+      "cx": 85.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_23",
+      "cx": 87.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_24",
+      "cx": 90.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_25",
+      "cx": 29.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_26",
+      "cx": 32.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_27",
+      "cx": 34.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_28",
+      "cx": 37.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_29",
+      "cx": 39.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_30",
+      "cx": 42.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_31",
+      "cx": 45.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_32",
+      "cx": 48.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_33",
+      "cx": 50.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_34",
+      "cx": 53.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_35",
+      "cx": 55.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_A_Car_36",
+      "cx": 58.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_01",
+      "cx": 109.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_02",
+      "cx": 112.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_03",
+      "cx": 114.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_04",
+      "cx": 117.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_05",
+      "cx": 119.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_06",
+      "cx": 122.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_07",
+      "cx": 125.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_08",
+      "cx": 128.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_09",
+      "cx": 130.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_10",
+      "cx": 133.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_11",
+      "cx": 135.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_12",
+      "cx": 138.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_13",
+      "cx": 141.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_14",
+      "cx": 144.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_15",
+      "cx": 146.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_16",
+      "cx": 149.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_17",
+      "cx": 151.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_18",
+      "cx": 154.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_19",
+      "cx": 157.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_20",
+      "cx": 160.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_21",
+      "cx": 162.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_22",
+      "cx": 165.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_23",
+      "cx": 167.75,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_24",
+      "cx": 170.25,
+      "cy": 87.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_25",
+      "cx": 109.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_26",
+      "cx": 112.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_27",
+      "cx": 114.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_28",
+      "cx": 117.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_29",
+      "cx": 119.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_30",
+      "cx": 122.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_31",
+      "cx": 125.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_32",
+      "cx": 128.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_33",
+      "cx": 130.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_34",
+      "cx": 133.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_35",
+      "cx": 135.75,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_B_Car_36",
+      "cx": 138.25,
+      "cy": 114.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_01",
+      "cx": 29.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_02",
+      "cx": 32.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_03",
+      "cx": 34.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_04",
+      "cx": 37.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_05",
+      "cx": 39.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_06",
+      "cx": 42.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_07",
+      "cx": 45.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_08",
+      "cx": 48.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_09",
+      "cx": 50.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_10",
+      "cx": 53.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_11",
+      "cx": 55.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_12",
+      "cx": 58.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_13",
+      "cx": 61.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_14",
+      "cx": 64.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_15",
+      "cx": 66.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_16",
+      "cx": 69.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_17",
+      "cx": 71.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_18",
+      "cx": 74.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_19",
+      "cx": 77.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_20",
+      "cx": 80.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_21",
+      "cx": 82.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_22",
+      "cx": 85.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_23",
+      "cx": 87.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_24",
+      "cx": 90.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_25",
+      "cx": 29.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_26",
+      "cx": 32.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_27",
+      "cx": 34.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_28",
+      "cx": 37.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_29",
+      "cx": 39.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_30",
+      "cx": 42.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_31",
+      "cx": 45.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_32",
+      "cx": 48.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_33",
+      "cx": 50.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_34",
+      "cx": 53.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_35",
+      "cx": 55.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_C_Car_36",
+      "cx": 58.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_01",
+      "cx": 109.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_02",
+      "cx": 112.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_03",
+      "cx": 114.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_04",
+      "cx": 117.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_05",
+      "cx": 119.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_06",
+      "cx": 122.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_07",
+      "cx": 125.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_08",
+      "cx": 128.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_09",
+      "cx": 130.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_10",
+      "cx": 133.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_11",
+      "cx": 135.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_12",
+      "cx": 138.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_13",
+      "cx": 141.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_14",
+      "cx": 144.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_15",
+      "cx": 146.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_16",
+      "cx": 149.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_17",
+      "cx": 151.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_18",
+      "cx": 154.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_19",
+      "cx": 157.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_20",
+      "cx": 160.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_21",
+      "cx": 162.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_22",
+      "cx": 165.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_23",
+      "cx": 167.75,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_24",
+      "cx": 170.25,
+      "cy": 35.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_25",
+      "cx": 109.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_26",
+      "cx": 112.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_27",
+      "cx": 114.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_28",
+      "cx": 117.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_29",
+      "cx": 119.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_30",
+      "cx": 122.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_31",
+      "cx": 125.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_32",
+      "cx": 128.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_33",
+      "cx": 130.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_34",
+      "cx": 133.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_35",
+      "cx": 135.75,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P2_Zone_D_Car_36",
+      "cx": 138.25,
+      "cy": 62.5,
+      "z_top": 4.25,
+      "dx": 2.42,
+      "dy": 4.92
+    }
+  ],
+  "p3_cars": [
+    {
+      "name": "Bay_P3_Zone_A_Car_01",
+      "cx": 29.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_02",
+      "cx": 32.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_03",
+      "cx": 34.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_04",
+      "cx": 37.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_05",
+      "cx": 39.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_06",
+      "cx": 42.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_07",
+      "cx": 45.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_08",
+      "cx": 48.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_09",
+      "cx": 50.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_10",
+      "cx": 53.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_11",
+      "cx": 55.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_12",
+      "cx": 58.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_13",
+      "cx": 61.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_14",
+      "cx": 64.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_15",
+      "cx": 66.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_16",
+      "cx": 69.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_17",
+      "cx": 71.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_18",
+      "cx": 74.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_19",
+      "cx": 77.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_20",
+      "cx": 80.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_21",
+      "cx": 82.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_22",
+      "cx": 85.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_23",
+      "cx": 87.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_24",
+      "cx": 90.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_25",
+      "cx": 29.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_26",
+      "cx": 32.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_27",
+      "cx": 34.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_28",
+      "cx": 37.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_29",
+      "cx": 39.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_30",
+      "cx": 42.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_31",
+      "cx": 45.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_32",
+      "cx": 48.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_33",
+      "cx": 50.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_A_Car_34",
+      "cx": 53.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_01",
+      "cx": 109.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_02",
+      "cx": 112.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_03",
+      "cx": 114.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_04",
+      "cx": 117.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_05",
+      "cx": 119.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_06",
+      "cx": 122.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_07",
+      "cx": 125.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_08",
+      "cx": 128.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_09",
+      "cx": 130.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_10",
+      "cx": 133.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_11",
+      "cx": 135.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_12",
+      "cx": 138.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_13",
+      "cx": 141.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_14",
+      "cx": 144.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_15",
+      "cx": 146.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_16",
+      "cx": 149.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_17",
+      "cx": 151.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_18",
+      "cx": 154.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_19",
+      "cx": 157.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_20",
+      "cx": 160.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_21",
+      "cx": 162.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_22",
+      "cx": 165.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_23",
+      "cx": 167.75,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_24",
+      "cx": 170.25,
+      "cy": 87.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_25",
+      "cx": 109.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_26",
+      "cx": 112.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_27",
+      "cx": 114.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_28",
+      "cx": 117.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_29",
+      "cx": 119.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_30",
+      "cx": 122.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_31",
+      "cx": 125.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_32",
+      "cx": 128.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_33",
+      "cx": 130.75,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_B_Car_34",
+      "cx": 133.25,
+      "cy": 114.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_01",
+      "cx": 29.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_02",
+      "cx": 32.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_03",
+      "cx": 34.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_04",
+      "cx": 37.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_05",
+      "cx": 39.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_06",
+      "cx": 42.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_07",
+      "cx": 45.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_08",
+      "cx": 48.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_09",
+      "cx": 50.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_10",
+      "cx": 53.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_11",
+      "cx": 55.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_12",
+      "cx": 58.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_13",
+      "cx": 61.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_14",
+      "cx": 64.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_15",
+      "cx": 66.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_16",
+      "cx": 69.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_17",
+      "cx": 71.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_18",
+      "cx": 74.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_19",
+      "cx": 77.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_20",
+      "cx": 80.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_21",
+      "cx": 82.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_22",
+      "cx": 85.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_23",
+      "cx": 87.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_24",
+      "cx": 90.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_25",
+      "cx": 29.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_26",
+      "cx": 32.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_27",
+      "cx": 34.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_28",
+      "cx": 37.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_29",
+      "cx": 39.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_30",
+      "cx": 42.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_31",
+      "cx": 45.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_32",
+      "cx": 48.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_33",
+      "cx": 50.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_C_Car_34",
+      "cx": 53.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_01",
+      "cx": 109.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_02",
+      "cx": 112.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_03",
+      "cx": 114.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_04",
+      "cx": 117.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_05",
+      "cx": 119.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_06",
+      "cx": 122.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_07",
+      "cx": 125.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_08",
+      "cx": 128.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_09",
+      "cx": 130.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_10",
+      "cx": 133.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_11",
+      "cx": 135.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_12",
+      "cx": 138.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_13",
+      "cx": 141.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_14",
+      "cx": 144.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_15",
+      "cx": 146.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_16",
+      "cx": 149.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_17",
+      "cx": 151.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_18",
+      "cx": 154.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_19",
+      "cx": 157.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_20",
+      "cx": 160.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_21",
+      "cx": 162.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_22",
+      "cx": 165.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_23",
+      "cx": 167.75,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_24",
+      "cx": 170.25,
+      "cy": 35.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_25",
+      "cx": 109.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_26",
+      "cx": 112.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_27",
+      "cx": 114.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_28",
+      "cx": 117.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_29",
+      "cx": 119.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_30",
+      "cx": 122.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_31",
+      "cx": 125.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_32",
+      "cx": 128.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_33",
+      "cx": 130.75,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    },
+    {
+      "name": "Bay_P3_Zone_D_Car_34",
+      "cx": 133.25,
+      "cy": 62.5,
+      "z_top": 8.45,
+      "dx": 2.42,
+      "dy": 4.92
+    }
+  ]
+}
