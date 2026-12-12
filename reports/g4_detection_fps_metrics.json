@@ -1,0 +1,514 @@
+{
+  "detection": {
+    "test_images": 826,
+    "total_gt_plates": 841,
+    "optimal_conf": 0.45,
+    "optimal_metrics": {
+      "conf": 0.45,
+      "tp": 830,
+      "fp": 7,
+      "fn": 11,
+      "precision": 0.9916,
+      "recall": 0.9869,
+      "f1": 0.9893
+    },
+    "exact_loc_and_cls_accuracy": 0.9512,
+    "confusion_matrix": {
+      "labels": [
+        "plate_1line",
+        "plate_2line",
+        "background"
+      ],
+      "matrix": [
+        [
+          454,
+          12,
+          5
+        ],
+        [
+          18,
+          346,
+          6
+        ],
+        [
+          4,
+          3,
+          0
+        ]
+      ]
+    },
+    "error_summary": {
+      "false_negative_count": 11,
+      "false_positive_count": 7,
+      "class_confusion_count": 30,
+      "sample_fn": [
+        {
+          "image": "test_00042_boderquandoi1.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00042_boderquandoi1.jpg",
+          "gt_cls": "plate_1line",
+          "box_w_px": 20.0,
+          "box_h_px": 5.0,
+          "gt_xyxy": [
+            268.00011,
+            245.000145,
+            288.00009,
+            250.00017900000003
+          ],
+          "preds_xyxy": [
+            [
+              268.4148864746094,
+              242.40936279296875,
+              291.6634216308594,
+              252.44374084472656
+            ]
+          ]
+        },
+        {
+          "image": "test_00047_CarLongPlateGen3806.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00047_CarLongPlateGen3806.jpg",
+          "gt_cls": "plate_1line",
+          "box_w_px": 114.0,
+          "box_h_px": 50.0,
+          "gt_xyxy": [
+            176.00006800000003,
+            38.9998875,
+            289.99986800000005,
+            89.00003849999999
+          ],
+          "preds_xyxy": []
+        },
+        {
+          "image": "test_00377_quandoi17.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00377_quandoi17.jpg",
+          "gt_cls": "plate_1line",
+          "box_w_px": 44.0,
+          "box_h_px": 15.0,
+          "gt_xyxy": [
+            455.99961,
+            285.000225,
+            499.99983000000003,
+            300.00007500000004
+          ],
+          "preds_xyxy": []
+        },
+        {
+          "image": "test_00436_CarLongPlateGen3846.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00436_CarLongPlateGen3846.jpg",
+          "gt_cls": "plate_1line",
+          "box_w_px": 106.0,
+          "box_h_px": 40.0,
+          "gt_xyxy": [
+            125.000232,
+            204.9999525,
+            231.000104,
+            244.9998915
+          ],
+          "preds_xyxy": []
+        },
+        {
+          "image": "test_00499_brightnessquandoi11.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00499_brightnessquandoi11.jpg",
+          "gt_cls": "plate_2line",
+          "box_w_px": 36.0,
+          "box_h_px": 18.0,
+          "gt_xyxy": [
+            376.0,
+            183.99999,
+            412.00000000000006,
+            202.00002
+          ],
+          "preds_xyxy": []
+        }
+      ],
+      "sample_fp": [
+        {
+          "image": "test_00042_boderquandoi1.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00042_boderquandoi1.jpg",
+          "pred_cls": "plate_1line",
+          "conf": 0.607,
+          "gt_boxes": [
+            [
+              268.00011,
+              245.000145,
+              288.00009,
+              250.00017900000003
+            ]
+          ],
+          "pred_xyxy": [
+            268.4148864746094,
+            242.40936279296875,
+            291.6634216308594,
+            252.44374084472656
+          ]
+        },
+        {
+          "image": "test_00171_brightnessquandoi25.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00171_brightnessquandoi25.jpg",
+          "pred_cls": "plate_2line",
+          "conf": 0.494,
+          "gt_boxes": [
+            [
+              289.999884,
+              258.000112,
+              358.99978,
+              289.000152
+            ],
+            [
+              97.000496,
+              250.00015000000002,
+              133.00017599999998,
+              266.000074
+            ]
+          ],
+          "pred_xyxy": [
+            434.97265625,
+            268.8049011230469,
+            469.29296875,
+            291.1742248535156
+          ]
+        },
+        {
+          "image": "test_00513_xemay1530.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00513_xemay1530.jpg",
+          "pred_cls": "plate_2line",
+          "conf": 0.527,
+          "gt_boxes": [
+            [
+              125.00023200000001,
+              137.9999865,
+              225.00003999999998,
+              207.9999555
+            ]
+          ],
+          "pred_xyxy": [
+            139.548828125,
+            77.5919418334961,
+            196.013671875,
+            106.3723373413086
+          ]
+        },
+        {
+          "image": "test_00591_brightnessquandoi24.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00591_brightnessquandoi24.jpg",
+          "pred_cls": "plate_1line",
+          "conf": 0.475,
+          "gt_boxes": [
+            [
+              153.0002075,
+              247.00007199999996,
+              204.9998825,
+              297.000132
+            ]
+          ],
+          "pred_xyxy": [
+            270.15625,
+            127.75086975097656,
+            424.0673828125,
+            190.4088592529297
+          ]
+        },
+        {
+          "image": "test_00625_xemayBigPlate51.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00625_xemayBigPlate51.jpg",
+          "pred_cls": "plate_2line",
+          "conf": 0.776,
+          "gt_boxes": [
+            [
+              171.9999,
+              273.00015,
+              338.0001,
+              391.00005
+            ]
+          ],
+          "pred_xyxy": [
+            547.265625,
+            320.5078125,
+            600.0,
+            406.640625
+          ]
+        }
+      ],
+      "sample_cls_confusion": [
+        {
+          "image": "test_00053_CarLongPlateGen3590.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00053_CarLongPlateGen3590.jpg",
+          "gt_cls": "plate_1line",
+          "pred_cls": "plate_2line",
+          "aspect": 2.32,
+          "conf": 0.575,
+          "gt_xyxy": [
+            204.99998399999998,
+            180.99992849999998,
+            307.000128,
+            225.0000735
+          ],
+          "pred_xyxy": [
+            205.578125,
+            179.12918090820312,
+            310.671875,
+            236.22947692871094
+          ]
+        },
+        {
+          "image": "test_00066_CarLongPlateGen3423.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00066_CarLongPlateGen3423.jpg",
+          "gt_cls": "plate_1line",
+          "pred_cls": "plate_2line",
+          "aspect": 2.05,
+          "conf": 0.617,
+          "gt_xyxy": [
+            230.00017200000002,
+            171.9999195,
+            347.000004,
+            228.99997649999997
+          ],
+          "pred_xyxy": [
+            238.3046875,
+            167.1565399169922,
+            342.9375,
+            227.94073486328125
+          ]
+        },
+        {
+          "image": "test_00126_CarLongPlateGen3099.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00126_CarLongPlateGen3099.jpg",
+          "gt_cls": "plate_1line",
+          "pred_cls": "plate_2line",
+          "aspect": 2.04,
+          "conf": 0.753,
+          "gt_xyxy": [
+            214.00031600000003,
+            110.000211,
+            328.000116,
+            166.000065
+          ],
+          "pred_xyxy": [
+            219.060546875,
+            105.50892639160156,
+            327.7265625,
+            171.30091857910156
+          ]
+        },
+        {
+          "image": "test_00138_CarLongPlateGen3092.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00138_CarLongPlateGen3092.jpg",
+          "gt_cls": "plate_1line",
+          "pred_cls": "plate_2line",
+          "aspect": 2.57,
+          "conf": 0.478,
+          "gt_xyxy": [
+            230.000172,
+            211.9998585,
+            343.000276,
+            256.0000035
+          ],
+          "pred_xyxy": [
+            229.431640625,
+            203.5349578857422,
+            338.328125,
+            262.4772033691406
+          ]
+        },
+        {
+          "image": "test_00175_xemay2264.jpg",
+          "path": "C:\\SmartParking\\data\\datasets\\vn_lpr_standardized\\images\\test\\test_00175_xemay2264.jpg",
+          "gt_cls": "plate_1line",
+          "pred_cls": "plate_2line",
+          "aspect": 2.23,
+          "conf": 0.84,
+          "gt_xyxy": [
+            252.00009199999997,
+            210.9999585,
+            309.99992399999996,
+            237.0000855
+          ],
+          "pred_xyxy": [
+            253.515625,
+            207.67933654785156,
+            311.59375,
+            239.9133758544922
+          ]
+        }
+      ]
+    },
+    "confidence_sweep": [
+      {
+        "conf": 0.15,
+        "tp": 838,
+        "fp": 66,
+        "fn": 3,
+        "precision": 0.927,
+        "recall": 0.9964,
+        "f1": 0.9605
+      },
+      {
+        "conf": 0.2,
+        "tp": 838,
+        "fp": 50,
+        "fn": 3,
+        "precision": 0.9437,
+        "recall": 0.9964,
+        "f1": 0.9693
+      },
+      {
+        "conf": 0.25,
+        "tp": 838,
+        "fp": 37,
+        "fn": 3,
+        "precision": 0.9577,
+        "recall": 0.9964,
+        "f1": 0.9767
+      },
+      {
+        "conf": 0.3,
+        "tp": 837,
+        "fp": 33,
+        "fn": 4,
+        "precision": 0.9621,
+        "recall": 0.9952,
+        "f1": 0.9784
+      },
+      {
+        "conf": 0.35,
+        "tp": 836,
+        "fp": 24,
+        "fn": 5,
+        "precision": 0.9721,
+        "recall": 0.9941,
+        "f1": 0.983
+      },
+      {
+        "conf": 0.4,
+        "tp": 834,
+        "fp": 14,
+        "fn": 7,
+        "precision": 0.9835,
+        "recall": 0.9917,
+        "f1": 0.9876
+      },
+      {
+        "conf": 0.45,
+        "tp": 830,
+        "fp": 7,
+        "fn": 11,
+        "precision": 0.9916,
+        "recall": 0.9869,
+        "f1": 0.9893
+      },
+      {
+        "conf": 0.5,
+        "tp": 819,
+        "fp": 3,
+        "fn": 22,
+        "precision": 0.9964,
+        "recall": 0.9738,
+        "f1": 0.985
+      },
+      {
+        "conf": 0.55,
+        "tp": 808,
+        "fp": 2,
+        "fn": 33,
+        "precision": 0.9975,
+        "recall": 0.9608,
+        "f1": 0.9788
+      },
+      {
+        "conf": 0.6,
+        "tp": 794,
+        "fp": 2,
+        "fn": 47,
+        "precision": 0.9975,
+        "recall": 0.9441,
+        "f1": 0.9701
+      },
+      {
+        "conf": 0.65,
+        "tp": 777,
+        "fp": 1,
+        "fn": 64,
+        "precision": 0.9987,
+        "recall": 0.9239,
+        "f1": 0.9599
+      },
+      {
+        "conf": 0.7,
+        "tp": 750,
+        "fp": 1,
+        "fn": 91,
+        "precision": 0.9987,
+        "recall": 0.8918,
+        "f1": 0.9422
+      },
+      {
+        "conf": 0.75,
+        "tp": 631,
+        "fp": 1,
+        "fn": 210,
+        "precision": 0.9984,
+        "recall": 0.7503,
+        "f1": 0.8568
+      },
+      {
+        "conf": 0.8,
+        "tp": 325,
+        "fp": 0,
+        "fn": 516,
+        "precision": 1.0,
+        "recall": 0.3864,
+        "f1": 0.5575
+      },
+      {
+        "conf": 0.85,
+        "tp": 261,
+        "fp": 0,
+        "fn": 580,
+        "precision": 1.0,
+        "recall": 0.3103,
+        "f1": 0.4737
+      }
+    ]
+  },
+  "fps_benchmark": [
+    {
+      "config": "YOLO11s (CPU, imgsz=640)",
+      "weight": "lpr_best.pt",
+      "device": "CPU",
+      "imgsz": 640,
+      "fused": false,
+      "mean_ms": 266.14,
+      "p95_ms": 322.97,
+      "fps": 3.8
+    },
+    {
+      "config": "YOLO11s (GPU CUDA, imgsz=640)",
+      "weight": "lpr_best.pt",
+      "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "imgsz": 640,
+      "fused": false,
+      "mean_ms": 47.63,
+      "p95_ms": 66.38,
+      "fps": 21.0
+    },
+    {
+      "config": "YOLO11s Fused (GPU, imgsz=512)",
+      "weight": "lpr_best.pt",
+      "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "imgsz": 512,
+      "fused": true,
+      "mean_ms": 46.56,
+      "p95_ms": 53.72,
+      "fps": 21.5
+    },
+    {
+      "config": "YOLO11n Fused (GPU, imgsz=512)",
+      "weight": "v1_yolo11n_baseline.pt",
+      "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "imgsz": 512,
+      "fused": true,
+      "mean_ms": 46.49,
+      "p95_ms": 59.74,
+      "fps": 21.5
+    }
+  ]
+}

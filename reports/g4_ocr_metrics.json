@@ -1,0 +1,162 @@
+{
+  "samples_evaluated": 240,
+  "dataset": "topkek69/vietnamese-license-plate-ocr (Apache 2.0 - cropped real plates)",
+  "ablation_stages": {
+    "raw": {
+      "exact_match_acc": 0.0083,
+      "char_accuracy": 0.2637,
+      "cer": 0.7363,
+      "mean_ms": 59.03
+    },
+    "prep_split": {
+      "exact_match_acc": 0.0917,
+      "char_accuracy": 0.5102,
+      "cer": 0.4898,
+      "mean_ms": 136.77
+    },
+    "full_optimized": {
+      "exact_match_acc": 0.1458,
+      "char_accuracy": 0.5352,
+      "cer": 0.4648,
+      "mean_ms": 136.79
+    }
+  },
+  "by_layout": {
+    "plate_1line": {
+      "samples": 76,
+      "exact_match_acc": 0.2105,
+      "char_accuracy": 0.5824,
+      "cer": 0.4176
+    },
+    "plate_2line": {
+      "samples": 164,
+      "exact_match_acc": 0.1159,
+      "char_accuracy": 0.5134,
+      "cer": 0.4866
+    }
+  },
+  "top_char_confusions": [
+    [
+      "4->1",
+      9
+    ],
+    [
+      "A->I",
+      6
+    ],
+    [
+      "5->6",
+      4
+    ],
+    [
+      "0->6",
+      3
+    ],
+    [
+      "6->5",
+      3
+    ],
+    [
+      "0->U",
+      3
+    ],
+    [
+      "3->J",
+      3
+    ],
+    [
+      "A->D",
+      3
+    ],
+    [
+      "7->2",
+      3
+    ],
+    [
+      "A->3",
+      3
+    ],
+    [
+      "0->4",
+      2
+    ],
+    [
+      "4->L",
+      2
+    ]
+  ],
+  "sample_errors": [
+    {
+      "image": "type1_397.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\type1_397.jpg",
+      "layout": "plate_2line",
+      "gt": "30K 44926",
+      "raw_pred": "",
+      "full_pred": "30K-4925",
+      "cer": 0.25
+    },
+    {
+      "image": "type3_970.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\type3_970.jpg",
+      "layout": "plate_1line",
+      "gt": "51HC 00009",
+      "raw_pred": "E-0L09",
+      "full_pred": "153C40609",
+      "cer": 0.556
+    },
+    {
+      "image": "mb_266.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\mb_266.jpg",
+      "layout": "plate_2line",
+      "gt": "59H1 15793",
+      "raw_pred": "157.93 59H7",
+      "full_pred": "59H1445793",
+      "cer": 0.222
+    },
+    {
+      "image": "type3_268.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\type3_268.jpg",
+      "layout": "plate_2line",
+      "gt": "43HC 00011",
+      "raw_pred": "DOD 100461",
+      "full_pred": "63HC-0004",
+      "cer": 0.333
+    },
+    {
+      "image": "car_421.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\car_421.jpg",
+      "layout": "plate_2line",
+      "gt": "89A 15530",
+      "raw_pred": "00116530",
+      "full_pred": "1891ICOALVJA105J0",
+      "cer": 1.375
+    },
+    {
+      "image": "type3_589.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\type3_589.jpg",
+      "layout": "plate_1line",
+      "gt": "68HC 00019",
+      "raw_pred": "",
+      "full_pred": "E8HC300019",
+      "cer": 0.222
+    },
+    {
+      "image": "type2_353.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\type2_353.jpg",
+      "layout": "plate_2line",
+      "gt": "29V9 2946",
+      "raw_pred": "",
+      "full_pred": "",
+      "cer": 1.0
+    },
+    {
+      "image": "mb_41.jpg",
+      "path": "C:\\SmartParking\\data\\datasets\\raw\\vn_lpr_ocr_raw\\cropped\\mb_41.jpg",
+      "layout": "plate_2line",
+      "gt": "83P2 13173",
+      "raw_pred": "43173 83PZ",
+      "full_pred": "83PZ-131.73",
+      "cer": 0.111
+    }
+  ]
+}

@@ -14,24 +14,33 @@ import cv2
 import numpy as np
 
 
-def enhance_plate_crop(plate_bgr: np.ndarray) -> np.ndarray:
+def enhance_plate_crop(plate_bgr: np.ndarray, add_border: bool = True) -> np.ndarray:
     """
-    Tăng cường độ nét và tương phản cho vùng ảnh biển số đã cắt.
-    Luồng: BGR -> Resize tối thiểu chiều cao 120px -> Gray -> CLAHE -> Bilateral -> BGR
+    Tăng cường độ nét, tương phản và thêm biên đệm an toàn cho ảnh biển số đã cắt (Tối ưu G4.2):
+    - Resize tối thiểu chiều cao 160px bằng nội suy CUBIC để chữ sắc nét.
+    - Tăng cường tương phản cục bộ bằng CLAHE (hữu ích cho hầm bãi xe thiếu sáng).
+    - Thêm viền đệm 18px (`cv2.copyMakeBorder`) để bộ phát hiện chữ CRAFT của EasyOCR
+      không bị cắt mất ký tự sát mép biển số.
     """
     if plate_bgr is None or plate_bgr.size == 0:
         return plate_bgr
 
     h, w = plate_bgr.shape[:2]
-    if h < 120:
-        scale = 120.0 / max(h, 1)
-        plate_bgr = cv2.resize(plate_bgr, (int(w * scale), 120), interpolation=cv2.INTER_CUBIC)
+    target_h = 160 if (w / max(1.0, float(h))) < 2.15 else 110
+    if h < target_h:
+        scale = target_h / max(h, 1)
+        plate_bgr = cv2.resize(plate_bgr, (int(w * scale), target_h), interpolation=cv2.INTER_CUBIC)
 
     gray = cv2.cvtColor(plate_bgr, cv2.COLOR_BGR2GRAY)
-    clahe = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8))
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
     enhanced = clahe.apply(gray)
-    denoised = cv2.bilateralFilter(enhanced, d=7, sigmaColor=50, sigmaSpace=50)
-    return cv2.cvtColor(denoised, cv2.COLOR_GRAY2BGR)
+    out_bgr = cv2.cvtColor(enhanced, cv2.COLOR_GRAY2BGR)
+
+    if add_border:
+        out_bgr = cv2.copyMakeBorder(
+            out_bgr, 18, 18, 22, 22, cv2.BORDER_CONSTANT, value=(235, 235, 235)
+        )
+    return out_bgr
 
 
 def split_plate_lines(plate_bgr: np.ndarray, force_two_lines: Optional[bool] = None) -> List[np.ndarray]:
@@ -39,14 +48,14 @@ def split_plate_lines(plate_bgr: np.ndarray, force_two_lines: Optional[bool] = N
     Phân tách ảnh biển số Việt Nam thành danh sách các dòng chữ để đọc OCR chính xác hơn:
     - Nếu mô hình YOLO11s 2 lớp đã xác định rõ `plate_1line` (False) hoặc `plate_2line` (True)
       thì ưu tiên dùng nhãn của AI.
-    - Ngược lại tự suy luận theo tỷ lệ khung hình W/H (ngưỡng 2.0 đã xác thực ở G2.2).
+    - Ngược lại tự suy luận theo tỷ lệ khung hình W/H (ngưỡng 2.15 cho biển vuông 2 dòng).
     """
     h, w = plate_bgr.shape[:2]
     if h == 0 or w == 0:
         return [plate_bgr]
 
     if force_two_lines is None:
-        is_two_lines = (w / float(h)) < 2.0
+        is_two_lines = (w / float(h)) < 2.15
     else:
         is_two_lines = force_two_lines
 

@@ -48,6 +48,42 @@ VN_CAR_PATTERN = re.compile(r"^(\d{2})([A-Z]{1,2})(\d{4,5})$")
 VN_MOTO_PATTERN = re.compile(r"^(\d{2})([A-Z][0-9A-Z])(\d{4,5})$")
 
 
+def sort_ocr_detections_reading_order(detections: list) -> list:
+    """
+    Sắp xếp các khung chữ EasyOCR theo đúng thứ tự đọc tự nhiên (trên xuống dưới, trái sang phải).
+    Khắc phục lỗi G4.2: biển 2 dòng bị đảo ngược dòng dưới lên trước dòng trên khi chỉ sort theo X.
+    """
+    if len(detections) <= 1:
+        return detections
+    enriched = []
+    heights = []
+    for det in detections:
+        pts = det[0]
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        cx = (min(xs) + max(xs)) / 2.0
+        cy = (min(ys) + max(ys)) / 2.0
+        h = max(1.0, max(ys) - min(ys))
+        heights.append(h)
+        enriched.append((cy, cx, h, det))
+
+    # Gom cụm theo dòng dựa trên nửa chiều cao trung vị của ký tự
+    row_tol = float(np.median(heights)) * 0.6
+    enriched.sort(key=lambda item: item[0])
+    rows: list = []
+    for item in enriched:
+        if not rows or abs(item[0] - rows[-1][0][0]) > row_tol:
+            rows.append([item])
+        else:
+            rows[-1].append(item)
+
+    ordered = []
+    for row in rows:
+        row.sort(key=lambda item: item[1])  # Trong cùng 1 dòng: sắp từ trái sang phải
+        ordered.extend(item[3] for item in row)
+    return ordered
+
+
 def normalize_vn_plate(raw_text: str) -> Tuple[str, bool]:
     """
     Chuẩn hóa chuỗi OCR thô thành định dạng biển số Việt Nam chuẩn.
@@ -121,10 +157,16 @@ class LPREngine:
             )
             return
         try:
+            import torch
             from ultralytics import YOLO
             self._yolo_model = YOLO(str(weights_path))
+            # Tối ưu G4.2: Hợp nhất Conv2d+BatchNorm (fuse) và làm nóng GPU 1 lần khi nạp
+            self._yolo_model.fuse()
+            if settings.LPR_USE_GPU and torch.cuda.is_available():
+                dummy = np.zeros((512, 512, 3), dtype=np.uint8)
+                self._yolo_model.predict(source=dummy, imgsz=512, device=0, verbose=False)
             self._yolo_available = True
-            logger.info("Đã nạp thành công mô hình YOLO LPR: %s", weights_path)
+            logger.info("Đã nạp & làm nóng mô hình YOLO11s LPR: %s", weights_path)
         except Exception as exc:
             logger.warning("Không thể nạp YOLO (%s) -> chuyển sang OpenCV Fallback.", exc)
 
@@ -166,13 +208,16 @@ class LPREngine:
         }
 
     def _detect_plate(self, image_bgr: np.ndarray) -> Tuple[Optional[Tuple[int, int, int, int]], float, str, str]:
-        """Bước 1: Phát hiện vùng chứa biển số & phân loại 1 dòng / 2 dòng bằng YOLO11s."""
+        """Bước 1: Phát hiện vùng chứa biển số & phân loại 1 dòng / 2 dòng bằng YOLO11s (Tối ưu FP16 GPU)."""
         self._ensure_yolo()
         if self._yolo_available and self._yolo_model is not None:
+            import torch
+            use_cuda = bool(settings.LPR_USE_GPU and torch.cuda.is_available())
             results = self._yolo_model.predict(
                 source=image_bgr,
                 conf=settings.LPR_CONFIDENCE_THRESHOLD,
                 imgsz=512,
+                device=0 if use_cuda else "cpu",
                 verbose=False,
             )
             best_box = None
@@ -204,32 +249,57 @@ class LPREngine:
         return (0, 0, w, h), 0.60, "FullFrame+EasyOCR", layout
 
     def _read_text_from_crop(self, plate_bgr: np.ndarray, plate_layout: str = "unknown") -> Tuple[str, float]:
-        """Bước 2 & 3: Tiền xử lý ảnh biển số, tách dòng theo nhãn YOLO11s và đọc ký tự bằng EasyOCR."""
+        """
+        Bước 2 & 3 (Tối ưu G4.2):
+        - Thêm biên đệm 18px + CLAHE để CRAFT phát hiện đủ ký tự sát mép.
+        - Sắp xếp 2D theo dòng (trên->dưới, trái->phải) chống đảo ngược biển 2 dòng.
+        - Thử chế độ đọc nguyên khung đã đệm biên trước; nếu chưa khớp chuẩn VN hoặc là biển 2 dòng,
+          đối chiếu thêm với chế độ tách 2 dòng và chọn kết quả có độ khớp/tin cậy cao hơn.
+        """
         self._ensure_ocr()
         if self._ocr_reader is None:
             return "", 0.0
 
-        enhanced = enhance_plate_crop(plate_bgr)
-        force_two = True if plate_layout == "plate_2line" else (False if plate_layout == "plate_1line" else None)
-        lines = split_plate_lines(enhanced, force_two_lines=force_two)
-
-        texts = []
-        confs = []
         allowlist = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-."
-        for line_img in lines:
-            if line_img is None or line_img.size == 0:
-                continue
-            detections = self._ocr_reader.readtext(line_img, allowlist=allowlist, detail=1)
-            # Sắp xếp các cụm chữ từ trái sang phải theo tọa độ x
-            detections.sort(key=lambda item: item[0][0][0])
-            for _, text, conf in detections:
-                if text.strip():
-                    texts.append(text.strip())
-                    confs.append(float(conf))
+        h, w = plate_bgr.shape[:2]
+        is_two_line = (plate_layout == "plate_2line") or (plate_layout == "unknown" and (w / max(1.0, float(h))) < 2.15)
 
-        if not texts:
-            return "", 0.0
-        return " ".join(texts), sum(confs) / len(confs)
+        def _ocr_single(img_bgr: np.ndarray) -> Tuple[str, float]:
+            dets = self._ocr_reader.readtext(img_bgr, allowlist=allowlist, detail=1, mag_ratio=1.5)
+            dets = sort_ocr_detections_reading_order(dets)
+            txts, cfs = [], []
+            for _, text, conf in dets:
+                if text.strip():
+                    txts.append(text.strip())
+                    cfs.append(float(conf))
+            if not txts:
+                return "", 0.0
+            return " ".join(txts), sum(cfs) / len(cfs)
+
+        # Phương án 1: Đọc toàn ảnh đã tăng nét + đệm viền + sắp xếp 2D chuẩn
+        enhanced_full = enhance_plate_crop(plate_bgr, add_border=True)
+        full_text, full_conf = _ocr_single(enhanced_full)
+        _, full_valid = normalize_vn_plate(full_text)
+        if full_valid and not is_two_line:
+            return full_text, full_conf
+
+        # Phương án 2: Với biển 2 dòng (hoặc khi phương án 1 chưa chuẩn), tách dòng rồi đệm biên từng dòng
+        if is_two_line or not full_valid:
+            raw_lines = split_plate_lines(plate_bgr, force_two_lines=is_two_line)
+            if len(raw_lines) > 1:
+                line_txts, line_cfs = [], []
+                for li in raw_lines:
+                    t_part, c_part = _ocr_single(enhance_plate_crop(li, add_border=True))
+                    if t_part:
+                        line_txts.append(t_part)
+                        line_cfs.append(c_part)
+                split_text = " ".join(line_txts)
+                split_conf = (sum(line_cfs) / len(line_cfs)) if line_cfs else 0.0
+                _, split_valid = normalize_vn_plate(split_text)
+                if (split_valid and not full_valid) or (split_valid == full_valid and len(split_text) > len(full_text)):
+                    return split_text, split_conf
+
+        return full_text, full_conf
 
     def _save_annotated_capture(
         self,
