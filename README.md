@@ -24,11 +24,10 @@
 
 ## Link demo hệ thống
 
-- Chạy cục bộ / Wi-Fi LAN: chạy `python run_demo.py` → mở `http://localhost:8000`
-- Tạo link HTTPS công khai tức thì: nhấp đúp `SHARE_PUBLIC.bat` (hoặc chạy `python share_public.py`)
-- Tài khoản trải nghiệm:
-  - Trạm Bảo vệ / Thu ngân (`/guard`): `gate_operator` / `gate123`
-  - Cổng Khách gửi xe (`/customer`): `customer` / `customer123`
+https://nguyenvy1234-smart-parking-3d.hf.space
+
+- Trạm Bảo vệ / Thu ngân (`/guard`): `gate_operator` / `gate123`
+- Cổng Khách gửi xe (`/customer`): `customer` / `customer123`
 
 ## Tác giả
 

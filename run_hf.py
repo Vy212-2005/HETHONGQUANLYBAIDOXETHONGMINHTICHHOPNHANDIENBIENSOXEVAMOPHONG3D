@@ -1,22 +1,44 @@
-"""Entrypoint chạy toàn bộ hệ thống Smart Parking 3D trên Hugging Face Spaces (Gradio Free Tier).
+"""Entrypoint chạy toàn bộ hệ thống Smart Parking 3D trên Hugging Face Spaces (Gradio / ZeroGPU Free Tier).
 
-- Tận dụng gói Gradio Free Tier của Hugging Face Spaces (16 GB RAM, 2 vCPU, miễn phí 24/7).
+- Tận dụng gói Free Tier của Hugging Face Spaces (miễn phí 24/7).
+- Import `spaces` đầu tiên và đăng ký hàm top-level `@spaces.GPU` theo chuẩn ZeroGPU của Hugging Face.
+- Tắt cứng `GRADIO_SSR_MODE=false` để tránh Node SSR chiếm mất cổng 7860 của Uvicorn.
 - Khởi chạy trực tiếp ứng dụng FastAPI (`app.main:app`) gồm toàn bộ giao diện 3D Digital Twin,
   WebSocket realtime, AI nhận diện biển số (YOLO11s + EasyOCR), cổng Bảo vệ (`/guard`) và
   cổng Khách gửi xe (`/customer`) ngay tại đường dẫn gốc `/` trên cổng 7860.
-- Gắn kèm trang trạng thái Gradio nhẹ tại `/gradio` để tương thích đầy đủ với `sdk: gradio`.
 """
 
 import os
-import uvicorn
 
-os.environ.setdefault("LPR_USE_GPU", "false")
-os.environ.setdefault("GRADIO_SSR_MODE", "false")
+# Ép tắt Gradio SSR & tách cổng nội bộ để Uvicorn luôn độc chiếm cổng 7860 trên HF Spaces
+os.environ["LPR_USE_GPU"] = "false"
+os.environ["GRADIO_SSR_MODE"] = "false"
+os.environ["GRADIO_SERVER_PORT"] = "7861"
+
+try:
+    import spaces  # Phải import trước torch/ultralytics trên Hugging Face ZeroGPU
+except ImportError:
+    class _DummySpaces:
+        @staticmethod
+        def GPU(fn=None, **_kwargs):
+            if fn is None:
+                return lambda f: f
+            return fn
+
+    spaces = _DummySpaces()
+
+import uvicorn
 
 from app.config import settings
 from app.database.connection import SessionLocal, init_db
 from app.main import app as fastapi_app
 from scripts.seed_database import seed_all
+
+
+@spaces.GPU(duration=30)
+def hf_gpu_healthcheck() -> str:
+    """Hàm top-level đăng ký với Hugging Face ZeroGPU Free Tier."""
+    return "GRAND RIVER CENTER — Smart Parking 3D AI Ready"
 
 
 def _bootstrap_database() -> None:
@@ -28,7 +50,7 @@ def _bootstrap_database() -> None:
 
 
 def build_hf_app():
-    """Trả về ứng dụng FastAPI gắn thêm trang trạng thái Gradio tại /gradio (nếu có Gradio)."""
+    """Trả về ứng dụng FastAPI gắn thêm trang trạng thái Gradio tại /gradio (tắt SSR)."""
     try:
         import gradio as gr
 
@@ -41,9 +63,16 @@ def build_hf_app():
                 "- [Cổng Khách gửi xe — Find My Car](/customer)\n"
                 "- [Tài liệu API Swagger](/docs)"
             )
+            btn = gr.Button("Kiểm tra trạng thái AI")
+            out = gr.Textbox(label="Trạng thái hệ thống", value="Sẵn sàng")
+            btn.click(fn=hf_gpu_healthcheck, inputs=None, outputs=out)
 
-        return gr.mount_gradio_app(fastapi_app, hf_status, path="/gradio")
-    except Exception:
+        try:
+            return gr.mount_gradio_app(fastapi_app, hf_status, path="/gradio", ssr_mode=False)
+        except TypeError:
+            return gr.mount_gradio_app(fastapi_app, hf_status, path="/gradio")
+    except Exception as exc:
+        print(f"[run_hf] Gradio mount fallback: {exc}", flush=True)
         return fastapi_app
 
 
