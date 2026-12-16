@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Khách gửi xe (Find My Car) — GRAND RIVER CENTER</title>
+  <style>
+    :root {
+      --bg: #070c18;
+      --panel: #101a2e;
+      --soft: #0b1324;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --cyan: #06b6d4;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #102040 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 20px; background: rgba(10, 17, 32, 0.94); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    }
+    .brand h1 { font-size: 1rem; font-weight: 800; }
+    .brand span { font-size: 0.76rem; color: var(--muted); }
+    .badge-cust {
+      font-size: 0.74rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+    .btn {
+      border: 1px solid transparent; border-radius: 9px; padding: 8px 14px; font-weight: 700;
+      font-size: 0.82rem; cursor: pointer; text-decoration: none; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); }
+    .btn-success { background: var(--success); color: #052e16; }
+    .btn-outline { background: rgba(15, 23, 42, 0.75); border-color: #334155; color: #e2e8f0; }
+    .btn-sm { padding: 6px 11px; font-size: 0.76rem; }
+    .btn:hover { filter: brightness(1.08); }
+
+    .container { max-width: 1280px; width: 100%; margin: 0 auto; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+
+    .search-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+    }
+    .search-row { display: grid; grid-template-columns: 1.6fr 1fr auto; gap: 10px; }
+    .search-input, .entrance-select {
+      background: #070d1a; color: var(--text); border: 1px solid #334155;
+      border-radius: 10px; padding: 11px 14px; font-size: 0.94rem; width: 100%;
+    }
+    .search-input:focus, .entrance-select:focus { outline: none; border-color: var(--cyan); }
+    .quick-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.76rem; color: var(--muted); }
+    .plate-chip {
+      background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.38);
+      color: #93c5fd; border-radius: 999px; padding: 4px 10px; font-weight: 700; font-size: 0.75rem; cursor: pointer;
+    }
+    .plate-chip:hover { background: var(--primary); color: #fff; }
+    .plate-chip.active { background: var(--cyan); color: #042f2e; border-color: var(--cyan); }
+
+    .main-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; align-items: start; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-title h2 { font-size: 0.95rem; }
+    .pill {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(6, 182, 212, 0.16); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+
+    .map-wrap {
+      position: relative; width: 100%; aspect-ratio: 5 / 4; background: #070d1a;
+      border-radius: 12px; overflow: hidden; border: 1px solid #1e293b;
+    }
+    #campus-2d-canvas { width: 100%; height: 100%; display: block; }
+    .map-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+    .result-empty {
+      padding: 28px 16px; text-align: center; color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+      background: var(--soft); border-radius: 10px; border: 1px dashed #334155;
+    }
+    .result-hero {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(30, 58, 138, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 12px 14px;
+    }
+    .plate-display { font-size: 1.45rem; font-weight: 900; letter-spacing: 0.6px; color: #38bdf8; }
+    .slot-badge-big {
+      background: #22c55e; color: #052e16; font-weight: 900; font-size: 1.25rem;
+      padding: 6px 14px; border-radius: 10px; letter-spacing: 0.5px;
+    }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .info-cell {
+      background: var(--soft); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px;
+      display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem;
+    }
+    .info-cell span { color: var(--muted); font-size: 0.71rem; }
+    .info-cell strong { font-size: 0.88rem; color: #f8fafc; }
+
+    .route-box {
+      background: var(--soft); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 10px; padding: 11px 13px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .route-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; color: #4ade80; }
+    .route-steps { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: #cbd5e1; }
+
+    .qr-mini-box {
+      display: grid; grid-template-columns: 132px 1fr; gap: 12px; align-items: center;
+      background: var(--soft); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 10px; padding: 10px;
+    }
+    .qr-mini-img { width: 126px; height: 126px; background: #fff; padding: 5px; border-radius: 8px; object-fit: contain; }
+    .qr-mini-meta { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; }
+    .qr-mini-meta code { background: #020617; color: #38bdf8; padding: 2px 6px; border-radius: 5px; font-size: 0.72rem; }
+    .alert-ok { padding: 8px 11px; border-radius: 8px; background: rgba(34, 197, 94, 0.16); border: 1px solid #22c55e; color: #86efac; font-size: 0.8rem; font-weight: 600; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) { .search-row, .main-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .qr-mini-box, .info-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🧭</div>
+      <div>
+        <h1>CỔNG KHÁCH GỬI XE — GRAND RIVER CENTER</h1>
+        <span>Tra cứu vị trí ô đỗ (Find My Car) · Dẫn đường đi bộ 2D · Thanh toán trước VietQR NAPAS</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span id="cust-user-pill" class="badge-cust">🚗 Khách vãng lai</span>
+      <button id="btn-cust-auth" class="btn btn-outline btn-sm">Đăng nhập / Đổi cổng</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-card">
+      <div class="search-row">
+        <input id="q-input" class="search-input" type="text" placeholder="Nhập biển số hoặc 4–5 số cuối (VD: 12345, 30A-123.45, 59MD)..." />
+        <select id="entrance-select" class="entrance-select">
+          <option value="AUTO">📍 Tự động chọn Sảnh TTTM gần xe nhất</option>
+          <option value="SOUTH">Sảnh Chính Nam (Mặt tiền)</option>
+          <option value="NORTH">Sảnh Bắc (Gần Khu A &amp; B)</option>
+          <option value="WEST">Sảnh Tây (Gần Khu Ô tô 1)</option>
+          <option value="EAST">Sảnh Đông (Gần Khu Ô tô 2)</option>
+        </select>
+        <button id="btn-search" class="btn btn-primary">🔍 Tìm xe của tôi</button>
+      </div>
+      <div id="quick-chips" class="quick-chips">
+        <span>Xe đang gửi trong bãi (chạm để định vị nhanh):</span>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <div class="card-title">
+          <h2>Bản đồ Dẫn đường Khuôn viên GRAND RIVER CENTER (2D Live)</h2>
+          <span id="map-status-pill" class="pill">Đang đồng bộ 316 ô đỗ...</span>
+        </div>
+        <div class="map-wrap">
+          <canvas id="campus-2d-canvas" width="900" height="720"></canvas>
+        </div>
+        <div class="map-legend">
+          <span><i class="dot" style="background:#22c55e"></i>Vị trí Sảnh TTTM (Xuất phát)</span>
+          <span><i class="dot" style="background:#06b6d4"></i>Tuyến đi bộ ngắn nhất</span>
+          <span><i class="dot" style="background:#ef4444"></i>Vị trí xe của bạn</span>
+          <span><i class="dot" style="background:#475569"></i>Các ô đang có xe khác</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h2>Thông tin Xe &amp; Thanh toán trước VietQR</h2>
+        </div>
+
+        <div id="result-empty" class="result-empty">
+          Nhập <b>biển số xe</b> (hoặc chỉ cần <b>4–5 số cuối</b>) ở ô tìm kiếm phía trên, hoặc chọn 1 biển số đang đỗ ở hàng gợi ý để xem ngay vị trí ô đỗ và tuyến đi bộ ngắn nhất!
+        </div>
+
+        <div id="result-detail" class="hidden" style="display:flex;flex-direction:column;gap:11px">
+          <div class="result-hero">
+            <div>
+              <div style="font-size:0.72rem;color:#cbd5e1">BIỂN SỐ PHƯƠNG TIỆN</div>
+              <div id="res-plate" class="plate-display">—</div>
+              <div id="res-sub" style="font-size:0.78rem;color:#cbd5e1;margin-top:2px">—</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:0.7rem;color:#cbd5e1;margin-bottom:3px">MÃ Ô ĐỖ</div>
+              <div id="res-slot" class="slot-badge-big">—</div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-cell"><span>Khu vực &amp; Tầng</span><strong id="res-zone">—</strong></div>
+            <div class="info-cell"><span>Sảnh TTTM gần nhất</span><strong id="res-entrance">—</strong></div>
+            <div class="info-cell"><span>Thời gian đã gửi</span><strong id="res-duration">—</strong></div>
+            <div class="info-cell"><span>Phí gửi tạm tính</span><strong id="res-fee" style="color:#fbbf24">0 đ</strong></div>
+          </div>
+
+          <div class="route-box">
+            <div class="route-head">
+              <span>🚶 Tuyến đi bộ ngắn nhất tới xe</span>
+              <span id="res-walk-dist">—</span>
+            </div>
+            <ol id="res-directions" class="route-steps"></ol>
+          </div>
+
+          <div id="res-free-bar" class="hidden" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#0b1324;padding:8px 10px;border-radius:9px;border:1px dashed #3b82f6;font-size:0.78rem">
+            <span>Đang miễn phí 15 phút đầu (0 đ).</span>
+            <button id="btn-kiosk-sim2h" class="btn btn-outline btn-sm">⏱ Giả lập gửi 2 giờ để test VietQR</button>
+          </div>
+
+          <div id="res-qr-box" class="qr-mini-box hidden">
+            <img id="res-qr-img" class="qr-mini-img" alt="VietQR thanh toán trước" />
+            <div class="qr-mini-meta">
+              <strong style="color:#38bdf8">Quét VietQR thanh toán trước</strong>
+              <span style="color:#94a3b8">Thanh toán xong ra cổng Barrier sẽ tự bật mở ngay!</span>
+              <div>Nội dung: <code id="res-qr-content">—</code></div>
+              <button id="btn-kiosk-pay-now" class="btn btn-success btn-sm">⚡ Giả lập Webhook Đã thanh toán</button>
+            </div>
+          </div>
+
+          <div id="res-pay-alert" class="alert-ok hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOKEN_KEY = "grc_jwt_token";
+    const qInput = document.getElementById("q-input");
+    const entSelect = document.getElementById("entrance-select");
+    const btnSearch = document.getElementById("btn-search");
+    const quickChips = document.getElementById("quick-chips");
+    const canvas = document.getElementById("campus-2d-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let allSlots = [];
+    let currentCar = null;
+    let animPhase = 0;
+
+    // Hiển thị tên Khách nếu đã đăng nhập JWT
+    (async () => {
+      const tok = localStorage.getItem(TOKEN_KEY);
+      if (!tok) return;
+      try {
+        const res = await fetch("/api/auth/me", { headers: { Authorization: `Bearer ${tok}` } });
+        if (res.ok) {
+          const { user } = await res.json();
+          document.getElementById("cust-user-pill").textContent = `🚗 ${user.full_name} (${user.role})`;
+          document.getElementById("btn-cust-auth").textContent = "Đăng xuất";
+        }
+      } catch {}
+    })();
+
+    document.getElementById("btn-cust-auth").addEventListener("click", () => {
+      localStorage.removeItem(TOKEN_KEY);
+      window.location.href = "/login?switch=1";
+    });
+
+    function toPx(wx, wz) {
+      const padX = 42, padY = 34;
+      const scale = Math.min((canvas.width - padX * 2) / 230, (canvas.height - padY * 2) / 206);
+      return [canvas.width / 2 + wx * scale, canvas.height / 2 + wz * scale];
+    }
+
+    function drawCampus2D() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0b1424";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const drawRectWorld = (x1, z1, x2, z2, fill, stroke = null, lw = 1.5, radius = 6) => {
+        const [px1, py1] = toPx(x1, z1);
+        const [px2, py2] = toPx(x2, z2);
+        ctx.beginPath();
+        ctx.roundRect(Math.min(px1, px2), Math.min(py1, py2), Math.abs(px2 - px1), Math.abs(py2 - py1), radius);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      };
+
+      drawRectWorld(-110, -98, 110, 98, "#172033", "#334155", 2, 12);
+
+      const zones = [
+        { rect: [-101, -30, -64, 30], fill: "rgba(59,130,246,0.16)", stroke: "#3b82f6", label: "KHU Ô TÔ 1 (TÂY)" },
+        { rect: [64, -30, 101, 30],   fill: "rgba(139,92,246,0.16)", stroke: "#8b5cf6", label: "KHU Ô TÔ 2 (ĐÔNG)" },
+        { rect: [-34, 48, -5, 57],    fill: "rgba(16,185,129,0.22)", stroke: "#10b981", label: "EV-VIP" },
+        { rect: [5, 48, 32, 57],      fill: "rgba(6,182,212,0.22)",  stroke: "#06b6d4", label: "XE MÁY ĐIỆN" },
+        { rect: [-36, -88, -5, -50],  fill: "rgba(56,189,248,0.16)", stroke: "#38bdf8", label: "KHU A (XE MÁY)" },
+        { rect: [5, -88, 36, -50],    fill: "rgba(234,179,8,0.16)",  stroke: "#eab308", label: "KHU B (XE MÁY)" },
+        { rect: [-36, 62, -5, 89],    fill: "rgba(249,115,22,0.16)", stroke: "#f97316", label: "KHU C (XE MÁY)" },
+        { rect: [5, 62, 36, 89],      fill: "rgba(34,197,94,0.16)",  stroke: "#22c55e", label: "KHU D (XE MÁY)" },
+      ];
+      for (const z of zones) {
+        drawRectWorld(...z.rect, z.fill, z.stroke, 1.5, 8);
+        const [lx, ly] = toPx((z.rect[0] + z.rect[2]) / 2, (z.rect[1] + z.rect[3]) / 2);
+        ctx.fillStyle = "rgba(226,232,240,0.72)";
+        ctx.font = "bold 10px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(z.label, lx, ly + 3);
+      }
+
+      const lanes = [[-2.2, 36, 2.2, 90], [-2.2, -90, 2.2, -36], [-101, -2.2, -51, 2.2], [51, -2.2, 101, 2.2]];
+      for (const l of lanes) drawRectWorld(...l, "rgba(16,185,129,0.26)", "#10b981", 1, 3);
+
+      drawRectWorld(-45, -30, 45, 30, "#1e3a5f", "#60a5fa", 2.5, 10);
+      const [mx, my] = toPx(0, 0);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "900 15px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("TTTM GRAND RIVER CENTER", mx, my - 4);
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "600 11px Segoe UI, sans-serif";
+      ctx.fillText("Tâm điểm kết nối 4 Sảnh", mx, my + 14);
+
+      const doors = [[0, 30.2, "Sảnh Nam"], [0, -30.2, "Sảnh Bắc"], [-45.2, 0, "Sảnh Tây"], [45.2, 0, "Sảnh Đông"]];
+      for (const [dx, dz, dname] of doors) {
+        const [px, py] = toPx(dx, dz);
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#bbf7d0"; ctx.font = "bold 10px Segoe UI, sans-serif";
+        ctx.fillText(dname, px, py + (dz > 0 ? -9 : dz < 0 ? 15 : -9));
+      }
+
+      for (const s of allSlots) {
+        if (currentCar && s.slot_code === currentCar.slot_code) continue;
+        const [px, py] = toPx(s.pos_x, s.pos_z);
+        ctx.fillStyle = s.status === "OCCUPIED" ? "rgba(248,113,113,0.75)" : "rgba(148,163,184,0.28)";
+        ctx.fillRect(px - 2.2, py - 2.2, 4.4, 4.4);
+      }
+
+      if (currentCar && currentCar.walking_route?.waypoints?.length >= 2) {
+        const wps = currentCar.walking_route.waypoints;
+        ctx.save();
+        ctx.beginPath();
+        wps.forEach(([wx, wz], idx) => {
+          const [px, py] = toPx(wx, wz);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.strokeStyle = "rgba(6, 182, 212, 0.32)"; ctx.lineWidth = 10; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 4; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -animPhase * 42; ctx.stroke();
+        ctx.restore();
+
+        const [sx, sy] = toPx(wps[0][0], wps[0][1]);
+        ctx.fillStyle = "#22c55e"; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+
+        const [tx, ty] = toPx(currentCar.pos_x, currentCar.pos_z);
+        const pulse = 11 + Math.sin(animPhase * 5) * 4;
+        ctx.fillStyle = "rgba(239, 68, 68, 0.28)"; ctx.beginPath(); ctx.arc(tx, ty, pulse + 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(tx, ty, 8.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.5; ctx.stroke();
+
+        const tag = `${currentCar.plate_number} · ${currentCar.slot_code}`;
+        ctx.font = "bold 12px Consolas, monospace";
+        const tw = ctx.measureText(tag).width + 16;
+        ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.roundRect(tx - tw / 2, ty - 34, tw, 22, 6); ctx.fill();
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.textAlign = "center"; ctx.fillText(tag, tx, ty - 19);
+      }
+    }
+
+    function animate() { animPhase += 0.03; drawCampus2D(); requestAnimationFrame(animate); }
+
+    function renderSelectedCar(car) {
+      currentCar = car;
+      const emptyEl = document.getElementById("result-empty");
+      const detailEl = document.getElementById("result-detail");
+      if (!car) { emptyEl.classList.remove("hidden"); detailEl.classList.add("hidden"); return; }
+      emptyEl.classList.add("hidden"); detailEl.classList.remove("hidden");
+
+      document.getElementById("res-plate").textContent = car.plate_number;
+      document.getElementById("res-sub").textContent = `${car.vehicle_type} · ${car.vehicle_body_style || "—"} · ${car.vehicle_color_name || "—"} · Vé ${car.ticket_code}`;
+      document.getElementById("res-slot").textContent = car.slot_code;
+      document.getElementById("res-zone").textContent = `${car.zone_name} (${car.floor_level})`;
+      document.getElementById("res-entrance").textContent = car.walking_route.recommended_entrance_name;
+      document.getElementById("res-duration").textContent = `${car.duration_minutes} phút`;
+      document.getElementById("res-fee").textContent = `${Number(car.fee_amount || 0).toLocaleString("vi-VN")} đ`;
+      document.getElementById("res-walk-dist").textContent = car.walking_route.walk_minutes_label;
+      document.getElementById("res-directions").innerHTML = car.walking_route.directions.map((d) => `<li>${d}</li>`).join("");
+
+      const freeBar = document.getElementById("res-free-bar");
+      const qrBox = document.getElementById("res-qr-box");
+      document.getElementById("res-pay-alert").classList.add("hidden");
+
+      if (car.fee_amount > 0 && car.vietqr) {
+        freeBar.classList.add("hidden"); qrBox.classList.remove("hidden");
+        document.getElementById("res-qr-img").src = car.vietqr.qr_image_url;
+        document.getElementById("res-qr-content").textContent = car.vietqr.transfer_content;
+      } else {
+        qrBox.classList.add("hidden");
+        freeBar.classList.toggle("hidden", car.membership_type !== "GUEST");
+      }
+    }
+
+    async function doSearch(queryOverride = null) {
+      const q = (queryOverride !== null ? queryOverride : qInput.value).trim();
+      const ent = entSelect.value;
+      const res = await fetch(`/api/public/find-my-car?q=${encodeURIComponent(q)}&entrance=${encodeURIComponent(ent)}`);
+      const data = await res.json();
+      if (!data.results || !data.results.length) {
+        renderSelectedCar(null);
+        document.getElementById("result-empty").innerHTML = q
+          ? `Không tìm thấy xe nào đang gửi khớp với <b>"${q}"</b>. Vui lòng kiểm tra lại 4–5 số cuối biển số.`
+          : "Hiện chưa có xe nào đang gửi trong bãi.";
+        return;
+      }
+      renderSelectedCar(data.results[0]);
+      document.querySelectorAll(".plate-chip").forEach((c) => c.classList.toggle("active", c.dataset.plate === data.results[0].plate_number));
+    }
+
+    async function loadInitial() {
+      const [slotsRes, findRes] = await Promise.all([fetch("/api/slots"), fetch("/api/public/find-my-car?q=")]);
+      if (slotsRes.ok) {
+        allSlots = await slotsRes.json();
+        const occ = allSlots.filter((s) => s.status === "OCCUPIED").length;
+        document.getElementById("map-status-pill").textContent = `${allSlots.length} ô · ${occ} xe đang đỗ`;
+      }
+      if (findRes.ok) {
+        const fd = await findRes.json();
+        const list = fd.results || [];
+        quickChips.innerHTML = `<span>Xe đang gửi (${list.length} xe — chạm để định vị):</span>` +
+          (list.length
+            ? list.slice(0, 12).map((c) => `<button class="plate-chip" data-plate="${c.plate_number}">${c.plate_number} (${c.slot_code})</button>`).join("")
+            : `<span style="color:#64748b">Chưa có xe nào</span>`);
+        if (list.length) {
+          qInput.value = list[0].plate_number;
+          renderSelectedCar(list[0]);
+          quickChips.querySelector(".plate-chip")?.classList.add("active");
+        }
+      }
+    }
+
+    btnSearch.addEventListener("click", () => doSearch());
+    qInput.addEventListener("keydown", (e) => { if (e.key === "Enter") doSearch(); });
+    entSelect.addEventListener("change", () => { if (currentCar) doSearch(currentCar.plate_number); });
+    quickChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".plate-chip");
+      if (!chip) return;
+      qInput.value = chip.dataset.plate;
+      doSearch(chip.dataset.plate);
+    });
+    document.getElementById("btn-kiosk-sim2h")?.addEventListener("click", async () => {
+      if (!currentCar) return;
+      await fetch("/api/payments/demo-duration", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ticket_code: currentCar.ticket_code, hours: 2 }),
+      });
+      await doSearch(currentCar.plate_number);
+    });
+    document.getElementById("btn-kiosk-pay-now")?.addEventListener("click", async () => {
+      if (!currentCar) return;
+      const res = await fetch("/api/payments/webhook/simulate", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider: "SEPAY", ticket_code: currentCar.ticket_code }),
+      });
+      if (res.ok) {
+        const alertEl = document.getElementById("res-pay-alert");
+        alertEl.textContent = "✅ ĐÃ THANH TOÁN THÀNH CÔNG! Barrier cổng ra sẽ tự động mở khi bạn lái xe tới chốt.";
+        alertEl.classList.remove("hidden");
+        document.getElementById("res-qr-box").classList.add("hidden");
+      }
+    });
+
+    loadInitial();
+    animate();
+  </script>
+</body>
+</html>

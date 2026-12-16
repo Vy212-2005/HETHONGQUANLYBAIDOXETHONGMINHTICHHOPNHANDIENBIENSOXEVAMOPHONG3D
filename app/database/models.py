@@ -177,6 +177,16 @@ class ParkingSession(Base):
     entry_confidence: Mapped[float] = mapped_column(Float, default=1.0, nullable=False)
     exit_confidence: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
 
+    # Thuộc tính phương tiện & ảnh khuôn mặt tài xế (Vehicle Attributes AI + Face Matching)
+    vehicle_color_in: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    vehicle_color_name_in: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
+    vehicle_body_style_in: Mapped[Optional[str]] = mapped_column(String(40), nullable=True)
+    vehicle_brand_in: Mapped[Optional[str]] = mapped_column(String(60), nullable=True)
+    entry_face_image_path: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    entry_face_embedding_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    exit_face_image_path: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    face_match_score: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+
     # Mốc thời gian, thời lượng và tiền phí chốt
     entry_time: Mapped[datetime] = mapped_column(DateTime, default=datetime.now, nullable=False, index=True)
     exit_time: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)

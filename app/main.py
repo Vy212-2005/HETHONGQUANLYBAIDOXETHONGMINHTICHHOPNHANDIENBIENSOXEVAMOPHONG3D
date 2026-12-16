@@ -75,7 +75,26 @@ def serve_root_model(filename: str):
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def index_page(request: Request):
-    return templates.TemplateResponse(request, "index.html", {"app_name": settings.APP_NAME})
+    """Trang gốc chuyển thẳng tới Cổng Đăng nhập (tự điều hướng về đúng cổng /guard hoặc /customer theo JWT)."""
+    return templates.TemplateResponse(request, "login.html", {"app_name": settings.APP_NAME})
+
+
+@app.get("/login", response_class=HTMLResponse, include_in_schema=False)
+def login_page(request: Request):
+    return templates.TemplateResponse(request, "login.html", {"app_name": settings.APP_NAME})
+
+
+@app.get("/guard", response_class=HTMLResponse, include_in_schema=False)
+def guard_portal_page(request: Request):
+    """Trạm Bảo vệ / Thu ngân (OPERATOR) độc lập: Mô phỏng 3D, Kiểm soát cổng ALPR, CCTV 16 kênh & Camera trần AI."""
+    return templates.TemplateResponse(request, "guard.html", {"app_name": settings.APP_NAME})
+
+
+@app.get("/customer", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/find-my-car", response_class=HTMLResponse, include_in_schema=False)
+def customer_portal_page(request: Request):
+    """Cổng Khách gửi xe (CUSTOMER) độc lập: Tra cứu vị trí xe (Find My Car), dẫn đường 2D & thanh toán VietQR."""
+    return templates.TemplateResponse(request, "customer.html", {"app_name": settings.APP_NAME})
 
 
 @app.websocket("/ws/parking")

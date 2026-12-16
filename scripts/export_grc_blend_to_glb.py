@@ -78,11 +78,15 @@ meta = {
 OUT_META.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"[INFO] Đã xuất metadata scene tại: {OUT_META}")
 
-# 2. Xuất glTF Binary (.glb) giữ nguyên vật liệu PBR & hệ trục Y-up chuẩn Three.js
-print(f"[INFO] Đang xuất {OUT_GLB} ...")
+# 2. Xuất glTF Binary (.glb) CHỈ lấy các đối tượng đang hiển thị (use_visible=True)
+# -> Loại bỏ hoàn toàn các lớp tham chiếu bị ẩn như 2D_*, Survey_*, Proto_* gây chồng mặt (Z-fighting)!
+visible_meshes = [o for o in bpy.context.view_layer.objects if o.visible_get() and o.type == "MESH"]
+print(f"[INFO] Tổng đối tượng hiển thị thực tế: {len(visible_meshes)} / {len(bpy.data.objects)}")
+print(f"[INFO] Đang xuất {OUT_GLB} (use_visible=True) ...")
 bpy.ops.export_scene.gltf(
     filepath=str(OUT_GLB),
     export_format="GLB",
+    use_visible=True,
     export_yup=True,
     export_apply=True,
     export_materials="EXPORT",

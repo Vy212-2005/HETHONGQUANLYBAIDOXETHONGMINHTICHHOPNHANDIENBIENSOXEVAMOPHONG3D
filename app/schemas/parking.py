@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class LPRResultSchema(BaseModel):
-    """Đầu ra chuẩn của tầng AI nhận diện biển số (LPR Engine)."""
+    """Đầu ra chuẩn của tầng AI nhận diện biển số (LPR Engine) + Thuộc tính xe + Khuôn mặt tài xế."""
     raw_text: str = ""
     plate_number: str = ""
     plate_layout: str = "unknown"  # plate_1line | plate_2line | unknown
@@ -22,12 +22,23 @@ class LPRResultSchema(BaseModel):
     engine_used: str = "YOLO11s+EasyOCR"
     annotated_image_url: Optional[str] = None
     is_valid_vn_format: bool = False
+    # Vehicle Attributes AI (Phân loại tự động Loại xe, Hãng, Kiểu dáng & Màu sơn)
+    detected_vehicle_type: Optional[str] = None   # CAR | MOTORBIKE | E_MOTORBIKE
+    vehicle_color: Optional[str] = None           # Mã màu HEX sơn xe AI trích xuất từ ảnh (VD: #ef4444)
+    vehicle_color_name: Optional[str] = None      # Tên màu tiếng Việt (Đỏ / Trắng / Xanh / Đen / Vàng / Bạc)
+    vehicle_body_style: Optional[str] = None      # Sedan / SUV / Hatchback / Xe tay ga / Xe số / Xe máy điện
+    vehicle_brand: Optional[str] = None           # Hãng xe gợi ý (VinFast / Toyota / Honda / Yamaha...)
+    vehicle_bbox: Optional[List[int]] = None
+    # Face Snapshot Matching AI (Ảnh khuôn mặt / cabin tài xế + Vector Embedding 128D)
+    face_image_url: Optional[str] = None
+    face_source: Optional[str] = None
+    face_embedding_json: Optional[str] = None
 
 
 class CheckInRequest(BaseModel):
     """Đầu vào nghiệp vụ Check-in thủ công / mô phỏng hoặc sau khi AI đọc biển số."""
     plate_number: str = Field(..., min_length=4, max_length=25, examples=["30A-123.45"])
-    vehicle_type: str = Field(default="CAR", pattern="^(CAR|MOTORBIKE|TRUCK)$")
+    vehicle_type: str = Field(default="CAR", pattern="^(CAR|MOTORBIKE|E_MOTORBIKE)$")
     camera_code: str = Field(default="CAM-A-IN")
     preferred_slot_code: Optional[str] = None
     confidence: float = Field(default=1.0, ge=0.0, le=1.0)
@@ -35,19 +46,49 @@ class CheckInRequest(BaseModel):
     inference_ms: float = Field(default=0.0, ge=0.0)
     entry_image_path: Optional[str] = None
     engine_used: str = Field(default="MANUAL")
+    vehicle_color: Optional[str] = None
+    vehicle_color_name: Optional[str] = None
+    vehicle_body_style: Optional[str] = None
+    vehicle_brand: Optional[str] = None
+    entry_face_image_path: Optional[str] = None
+    entry_face_embedding_json: Optional[str] = None
 
 
 class CheckOutRequest(BaseModel):
-    """Đầu vào nghiệp vụ Check-out xe ra khỏi bãi."""
+    """Đầu vào nghiệp vụ Check-out xe ra khỏi bãi (kèm đối chiếu kép Thuộc tính xe & Khuôn mặt)."""
     plate_number: Optional[str] = Field(default=None, examples=["30A-123.45"])
     ticket_code: Optional[str] = Field(default=None)
     camera_code: str = Field(default="CAM-A-OUT")
-    payment_method: str = Field(default="VIETQR", pattern="^(CASH|VIETQR|CARD|MONTHLY_PASS)$")
+    payment_method: str = Field(
+        default="VIETQR",
+        pattern="^(CASH|VIETQR|SEPAY|PAYOS|VNPAY|MOMO|CARD|MONTHLY_PASS)$",
+    )
     confidence: float = Field(default=1.0, ge=0.0, le=1.0)
     raw_ocr_text: Optional[str] = None
     inference_ms: float = Field(default=0.0, ge=0.0)
     exit_image_path: Optional[str] = None
     engine_used: str = Field(default="MANUAL")
+    # Thuộc tính xe & khuôn mặt quét tại cổng ra để đối chiếu chống gắn biển giả
+    exit_vehicle_type: Optional[str] = None
+    exit_color_name: Optional[str] = None
+    exit_body_style: Optional[str] = None
+    exit_face_image_path: Optional[str] = None
+    exit_face_embedding_json: Optional[str] = None
+    override_fraud_alert: bool = False
+
+
+class WebhookSimulateRequest(BaseModel):
+    """Giả lập gói tin Webhook thật từ SePay / PayOS / VNPay / MoMo để kiểm thử trực tiếp trên Dashboard."""
+    provider: str = Field(default="SEPAY", pattern="^(SEPAY|PAYOS|VNPAY|MOMO)$")
+    ticket_code: str
+    amount: Optional[int] = None
+    camera_code: Optional[str] = None
+
+
+class SimulateDurationRequest(BaseModel):
+    """Lùi giờ vào bãi (chỉ dùng cho Demo) để kiểm thử tính phí > 0đ và sinh mã VietQR động ngay lập tức."""
+    ticket_code: str
+    hours: int = Field(default=2, ge=1, le=72)
 
 
 class SlotTransformUpdate(BaseModel):
@@ -66,7 +107,7 @@ class SlotStatusUpdate(BaseModel):
 class VehicleUpsertRequest(BaseModel):
     """Đăng ký hoặc cập nhật thông tin xe (VIP / Vé tháng / Blacklist)."""
     plate_number: str = Field(..., min_length=4, max_length=25)
-    vehicle_type: str = Field(default="CAR", pattern="^(CAR|MOTORBIKE|TRUCK)$")
+    vehicle_type: str = Field(default="CAR", pattern="^(CAR|MOTORBIKE|E_MOTORBIKE)$")
     owner_name: Optional[str] = None
     owner_phone: Optional[str] = None
     membership_type: str = Field(default="GUEST", pattern="^(GUEST|MONTHLY|VIP|BLACKLIST)$")
@@ -112,6 +153,13 @@ class SessionResponse(BaseModel):
     entry_confidence: float
     entry_image_url: Optional[str] = None
     exit_image_url: Optional[str] = None
+    vehicle_color_in: Optional[str] = None
+    vehicle_color_name_in: Optional[str] = None
+    vehicle_body_style_in: Optional[str] = None
+    vehicle_brand_in: Optional[str] = None
+    entry_face_image_url: Optional[str] = None
+    exit_face_image_url: Optional[str] = None
+    face_match_score: Optional[float] = None
 
 
 class DashboardStatsResponse(BaseModel):
@@ -128,3 +176,17 @@ class DashboardStatsResponse(BaseModel):
     today_revenue_vnd: int
     avg_lpr_confidence: float
     avg_lpr_inference_ms: float
+
+
+# ==============================================================================
+# XÁC THỰC JWT & PHÂN QUYỀN RBAC (OPERATOR Bảo vệ/Thu ngân | CUSTOMER Khách gửi xe)
+# ==============================================================================
+class LoginRequest(BaseModel):
+    username: str = Field(..., min_length=2, max_length=50)
+    password: str = Field(..., min_length=3, max_length=100)
+
+
+class RegisterCustomerRequest(BaseModel):
+    username: str = Field(..., min_length=3, max_length=50)
+    password: str = Field(..., min_length=4, max_length=100)
+    full_name: str = Field(..., min_length=2, max_length=100)

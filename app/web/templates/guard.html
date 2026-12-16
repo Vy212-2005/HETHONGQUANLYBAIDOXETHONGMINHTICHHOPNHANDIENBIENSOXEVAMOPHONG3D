@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạm Bảo vệ &amp; Thu ngân — GRAND RIVER CENTER</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=31" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- ====================================================================== -->
+  <!-- 1. THANH TIÊU ĐỀ TRẠM BẢO VỆ & THU NGÂN (OPERATOR STATION)             -->
+  <!-- ====================================================================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>GRAND RIVER CENTER — TRẠM BẢO VỆ &amp; THU NGÂN</h1>
+        <span class="subtitle">Trực cổng ALPR · Đối chiếu An ninh · VietQR Webhook · Giám sát 3D &amp; CCTV 16 Kênh</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="ai-badge" class="badge badge-info">AI: Đang kiểm tra...</span>
+      <span id="ws-badge" class="badge badge-warn">WebSocket: Đang kết nối...</span>
+      <span id="model-badge" class="badge badge-info">3D Model: Đang quét...</span>
+      <span id="auth-user-pill" class="badge badge-info">🛡️ Bảo vệ</span>
+      <button id="btn-guard-logout" class="btn btn-danger btn-sm">Đăng xuất / Đổi ca</button>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- 2. DẢI CHỈ SỐ KPI THỜI GIAN THỰC                                       -->
+  <!-- ====================================================================== -->
+  <section class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Tổng số ô đỗ</div><div class="kpi-value" id="kpi-total">0</div></div>
+    <div class="kpi-card kpi-green"><div class="kpi-label">Ô trống sẵn sàng</div><div class="kpi-value" id="kpi-available">0</div></div>
+    <div class="kpi-card kpi-red"><div class="kpi-label">Đang có xe đỗ</div><div class="kpi-value" id="kpi-occupied">0</div></div>
+    <div class="kpi-card kpi-blue"><div class="kpi-label">Tỷ lệ lấp đầy</div><div class="kpi-value" id="kpi-rate">0%</div></div>
+    <div class="kpi-card kpi-amber"><div class="kpi-label">Doanh thu ca trực</div><div class="kpi-value" id="kpi-revenue">0 đ</div></div>
+    <div class="kpi-card kpi-cyan"><div class="kpi-label">Độ tin cậy AI (TB)</div><div class="kpi-value" id="kpi-conf">0%</div></div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 3. KHÔNG GIAN ĐIỀU HÀNH CHÍNH: TRÁI = 3D DIGITAL TWIN, PHẢI = CỔNG     -->
+  <!-- ====================================================================== -->
+  <main class="workspace">
+    <!-- CỘT TRÁI: MÔ PHỎNG 3D DIGITAL TWIN -->
+    <section class="panel panel-3d">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="section-pill">3D DIGITAL TWIN</span>
+          <h2>Bản đồ 3D Giám sát Khuôn viên <code>GRAND_RIVER_CENTER</code></h2>
+        </div>
+        <div class="header-utils">
+          <label id="wrap-model-upload" class="btn btn-outline btn-sm upload-label">
+            Tải file 3D
+            <input type="file" id="model-upload-input" accept=".glb,.gltf,.fbx,.obj,.stl,.mtl" hidden />
+          </label>
+          <button id="btn-reset-cam" class="btn btn-outline btn-sm">Đặt lại góc nhìn</button>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐIỀU KHIỂN 3D PHÂN NHÓM (2 HÀNG NGAY NGẮN) -->
+      <div class="control-dock">
+        <div class="dock-row">
+          <div class="ctrl-group">
+            <span class="ctrl-label">Toàn cảnh</span>
+            <div class="ctrl-pills">
+              <button class="btn btn-primary btn-xs floor-btn" data-floor="ALL">Toàn khuôn viên</button>
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="MALL">TTTM</button>
+            </div>
+          </div>
+
+          <div class="ctrl-divider"></div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">Ô tô &amp; Sạc điện</span>
+            <div class="ctrl-pills">
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="CAR-1">Ô tô 1 (Tây)</button>
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="CAR-2">Ô tô 2 (Đông)</button>
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="EV-VIP">EV-VIP</button>
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="EV-MOTO">Xe máy điện</button>
+            </div>
+          </div>
+
+          <div class="ctrl-divider"></div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">Xe máy</span>
+            <div class="ctrl-pills">
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="ZONE-A">Khu A</button>
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="ZONE-B">Khu B</button>
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="ZONE-C">Khu C</button>
+              <button class="btn btn-outline btn-xs floor-btn" data-floor="ZONE-D">Khu D</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-row dock-row-sub">
+          <div class="ctrl-group">
+            <span class="ctrl-label">Ánh sáng</span>
+            <div class="segmented-wrap">
+              <button class="btn btn-primary btn-xs theme-btn" data-theme="DAY">Ban ngày</button>
+              <button class="btn btn-outline btn-xs theme-btn" data-theme="SUNSET">Hoàng hôn</button>
+              <button class="btn btn-outline btn-xs theme-btn" data-theme="NIGHT">Ban đêm LED</button>
+            </div>
+          </div>
+
+          <div class="ctrl-divider"></div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">Mô phỏng</span>
+            <div class="ctrl-pills">
+              <button id="btn-weather-toggle" class="btn btn-outline btn-xs">Thời tiết: Nắng đẹp</button>
+              <button id="btn-driver-pov" class="btn btn-outline btn-xs">Lái thử (Driver POV)</button>
+              <button id="btn-timelapse-toggle" class="btn btn-outline btn-xs">Tua lịch sử</button>
+              <button id="btn-rush-hour" class="btn btn-primary btn-xs">🚀 Giờ cao điểm (20 xe)</button>
+              <button id="btn-clear-lot" class="btn btn-outline btn-xs">🧹 Dọn bãi</button>
+            </div>
+          </div>
+
+          <div class="ctrl-divider"></div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">Hiển thị</span>
+            <div class="ctrl-pills">
+              <button id="btn-follow-toggle" class="btn btn-primary btn-xs">Theo dõi xe 3D: BẬT</button>
+              <button id="btn-pedestrian-toggle" class="btn btn-primary btn-xs">Làn đi bộ: BẬT</button>
+              <button id="btn-calibrate-toggle" class="btn btn-outline btn-xs">Hiệu chỉnh ô 3D: TẮT</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="timelapse-bar" class="context-bar hidden">
+        <button id="btn-tl-play" class="btn btn-primary btn-sm">▶ Phát</button>
+        <input type="range" id="tl-slider" min="420" max="1380" value="480" step="5" class="tl-slider" />
+        <strong id="tl-time-label" class="tl-time">08:00</strong>
+        <span id="tl-count-label" class="hint">0 xe đang đỗ</span>
+        <button id="btn-tl-close" class="btn btn-danger btn-sm">Thoát tua</button>
+      </div>
+
+      <div id="calibrate-bar" class="context-bar hidden">
+        <span>Chọn ô cần gắn tọa độ:</span>
+        <select id="calibrate-slot-select"></select>
+        <button id="btn-rotate-slot" class="btn btn-outline btn-sm">Xoay 45°</button>
+        <span class="hint">Click chuột trái lên mặt sàn 3D để lưu tọa độ (x, y, z) vào DB.</span>
+      </div>
+
+      <div id="canvas-3d-container" class="canvas-3d-container">
+        <div id="slot-tooltip" class="slot-tooltip hidden"></div>
+        <div id="mode-banner-3d" class="mode-banner-3d hidden"></div>
+        <div id="legend-3d" class="legend-3d">
+          <span><i class="dot dot-green"></i> Trống</span>
+          <span><i class="dot dot-red"></i> Đã đỗ</span>
+          <span><i class="dot dot-yellow"></i> Đặt trước</span>
+          <span><i class="dot dot-gray"></i> Bảo trì</span>
+          <span><i class="dot dot-ped"></i> Làn người đi bộ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: NGHIỆP VỤ CỔNG ALPR & DANH SÁCH XE TRONG BÃI -->
+    <aside class="sidebar">
+      <div class="panel panel-gate">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="section-pill pill-emerald">CỔNG ALPR</span>
+            <h2>Kiểm soát Cổng Vào / Ra</h2>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-heading"><span class="step-num">1</span> Chọn nguồn ảnh / Camera AI</div>
+          <div class="mode-tabs">
+            <button class="tab-btn active" data-tab="upload">Tải ảnh</button>
+            <button class="tab-btn" data-tab="webcam">Webcam Live</button>
+            <button class="tab-btn" data-tab="demo">Ảnh thật</button>
+            <button class="tab-btn" data-tab="rtsp">Camera RTSP</button>
+          </div>
+
+          <div id="tab-upload" class="tab-pane">
+            <input type="file" id="lpr-image-input" accept="image/*" />
+          </div>
+
+          <div id="tab-webcam" class="tab-pane hidden">
+            <div class="webcam-stage">
+              <video id="webcam-video" autoplay playsinline muted></video>
+              <img id="webcam-mjpeg" class="hidden" alt="Python OpenCV Live Webcam" />
+              <canvas id="webcam-overlay"></canvas>
+              <div id="webcam-status" class="webcam-pill">Camera đang tắt</div>
+            </div>
+            <div class="btn-group">
+              <button id="btn-webcam-toggle" class="btn btn-primary btn-xs">Bật Webcam</button>
+              <button id="btn-webcam-scan" class="btn btn-outline btn-xs">Chụp &amp; Quét</button>
+              <button id="btn-webcam-auto" class="btn btn-outline btn-xs">Tự động: TẮT</button>
+            </div>
+          </div>
+
+          <div id="tab-demo" class="tab-pane hidden">
+            <select id="demo-sample-select">
+              <option value="">Đang tải danh sách ảnh mẫu...</option>
+            </select>
+            <div class="demo-thumb-row">
+              <img id="demo-sample-thumb" class="demo-thumb hidden" alt="Ảnh bãi xe thực tế" />
+              <button id="btn-demo-scan" class="btn btn-primary btn-sm">Quét AI trên ảnh này</button>
+            </div>
+          </div>
+
+          <div id="tab-rtsp" class="tab-pane hidden">
+            <div class="rtsp-row">
+              <input type="text" id="input-rtsp-url" value="0" placeholder="0 hoặc rtsp://admin:pass@ip:554/stream" />
+              <button id="btn-rtsp-scan" class="btn btn-primary btn-sm">Chụp &amp; Quét</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-heading"><span class="step-num">2</span> Thông tin phương tiện &amp; Chốt kiểm soát</div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label>Biển số xe (AI tự điền)</label>
+              <input type="text" id="input-plate" placeholder="VD: 30A-123.45" />
+            </div>
+            <div class="form-row">
+              <label>Loại phương tiện</label>
+              <select id="input-vehicle-type">
+                <option value="CAR">Ô tô (CAR)</option>
+                <option value="MOTORBIKE">Xe máy (MOTORBIKE)</option>
+                <option value="E_MOTORBIKE">Xe máy điện (E_MOTORBIKE)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Chốt kiểm soát (8 Chốt riêng theo Khu)</label>
+            <select id="input-gate">
+              <option value="CAR1">Chốt Ô tô 1 — Khu Xe hơi Cánh Tây</option>
+              <option value="CAR2">Chốt Ô tô 2 — Khu Xe hơi Cánh Đông</option>
+              <option value="EV">Chốt EV-VIP — Ô tô Sạc điện Tây Sảnh Nam</option>
+              <option value="EVMOTO">Chốt Xe máy điện — Trạm Sạc Đông Sảnh Nam</option>
+              <option value="A">Chốt Khu A — Xe máy Phía Bắc-Tây</option>
+              <option value="B">Chốt Khu B — Xe máy Phía Bắc-Đông</option>
+              <option value="C">Chốt Khu C — Xe máy Phía Nam-Tây</option>
+              <option value="D">Chốt Khu D — Xe máy Phía Nam-Đông</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-heading"><span class="step-num">3</span> Xử lý Check-in / Check-out</div>
+          <div class="btn-group">
+            <button id="btn-ai-scan" class="btn btn-outline">Quét AI LPR</button>
+            <button id="btn-checkin" class="btn btn-success">Xe VÀO</button>
+            <button id="btn-checkout" class="btn btn-danger">Xe RA</button>
+          </div>
+        </div>
+
+        <div id="lpr-preview-box" class="lpr-preview hidden">
+          <div class="lpr-thumbs-col">
+            <img id="lpr-preview-img" alt="Ảnh nhận diện biển số" />
+            <img id="lpr-face-img" class="lpr-face-thumb hidden" alt="Ảnh khuôn mặt tài xế" />
+          </div>
+          <div id="lpr-preview-meta" class="lpr-meta"></div>
+        </div>
+
+        <div id="action-alert" class="alert hidden"></div>
+      </div>
+
+      <div class="panel panel-activity">
+        <div class="activity-tabs">
+          <button class="act-tab-btn active" data-act-tab="sessions">
+            Xe đang gửi trong bãi <span class="count-chip" id="active-count">0</span>
+          </button>
+          <button class="act-tab-btn" data-act-tab="dataflow">
+            Luồng dữ liệu <span id="dataflow-dot" class="live-pulse hidden"></span>
+          </button>
+        </div>
+
+        <div id="act-pane-sessions" class="act-pane">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Ô đỗ</th><th>Biển số</th><th>Hạng</th><th style="text-align:right">Thao tác</th></tr>
+              </thead>
+              <tbody id="active-sessions-body">
+                <tr><td colspan="4" class="muted center">Chưa có xe đang gửi</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="act-pane-dataflow" class="act-pane hidden">
+          <ol id="dataflow-list" class="dataflow-list">
+            <li class="muted">Thực hiện Check-in, Check-out, Webhook VietQR hoặc Quét Camera trần để xem luồng dữ liệu AI → DB → WebSocket → 3D...</li>
+          </ol>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- 4. TRUNG TÂM GIÁM SÁT AN NINH & CAMERA AI (2 TAB: CCTV | CAMERA TRẦN)  -->
+  <!-- ====================================================================== -->
+  <section class="monitor-hub-wrap">
+    <div class="panel monitor-hub-panel">
+      <div class="hub-header">
+        <div class="hub-tabs">
+          <button class="hub-tab-btn active" data-hub-tab="cctv">
+            📹 Phòng Camera CCTV Cổng <span class="hub-sub-tag">16 Kênh LIVE</span>
+          </button>
+          <button class="hub-tab-btn" data-hub-tab="ceiling">
+            🎯 Camera Trần AI (Slot Occupancy ROI) <span class="hub-sub-tag">316 Ô · Tự đồng bộ DB</span>
+          </button>
+        </div>
+        <button id="btn-cctv-collapse" class="btn btn-outline btn-sm">Thu gọn khu giám sát</button>
+      </div>
+
+      <div id="monitor-hub-body">
+        <div id="hub-pane-cctv" class="hub-pane">
+          <div class="sub-toolbar">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Chế độ màn hình</span>
+              <div class="segmented-wrap">
+                <button class="btn btn-primary btn-xs cctv-layout-btn" data-layout="SINGLE">1 Cam Full</button>
+                <button class="btn btn-outline btn-xs cctv-layout-btn" data-layout="QUAD_CAR">4 Cam Ô tô &amp; Sạc (2×2)</button>
+                <button class="btn btn-outline btn-xs cctv-layout-btn" data-layout="QUAD_MOTO">4 Cam Xe máy (2×2)</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">Hướng làn</span>
+              <div class="segmented-wrap">
+                <button class="btn btn-primary btn-xs cctv-dir-btn" data-dir="IN">Làn VÀO</button>
+                <button class="btn btn-outline btn-xs cctv-dir-btn" data-dir="OUT">Làn RA</button>
+              </div>
+            </div>
+            <button id="btn-cctv-auto-switch" class="btn btn-primary btn-xs">Tự chuyển cam theo xe: BẬT</button>
+          </div>
+
+          <div id="cctv-standalone-body" class="cctv-standalone-body">
+            <div class="cctv-monitor-stage">
+              <canvas id="cctv-live-canvas" width="960" height="540"></canvas>
+              <div id="cctv-hud" class="cctv-hud">
+                <div class="cctv-scanlines"></div>
+                <span class="cctv-corner tl"></span><span class="cctv-corner tr"></span>
+                <span class="cctv-corner bl"></span><span class="cctv-corner br"></span>
+                <div class="cctv-crosshair"><span>ALPR SCAN ZONE</span></div>
+                <div class="cctv-top-bar">
+                  <div class="cctv-rec-group">
+                    <span class="cctv-rec-pill"><i class="rec-dot"></i>REC ● LIVE</span>
+                    <span id="cctv-cam-label" class="cctv-cam-label">CHỐT Ô TÔ 1 (TÂY) · LÀN VÀO</span>
+                  </div>
+                  <div class="cctv-meta-group">
+                    <span id="cctv-clock" class="cctv-clock">--:--:--</span>
+                    <span class="cctv-spec">ALPR 1080P · 15 FPS</span>
+                  </div>
+                </div>
+                <div class="cctv-bottom-bar">
+                  <span id="cctv-barrier-state" class="cctv-status-pill">BARRIER: ĐÓNG (CHỜ XÁC THỰC)</span>
+                  <span id="cctv-last-plate" class="cctv-plate-pill">ALPR: ĐANG GIÁM SÁT LÀN XE...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cctv-side-controls">
+              <div class="cam-group-block">
+                <div class="cam-group-title">Nhóm Ô tô &amp; Trạm Sạc Điện (4 Chốt)</div>
+                <div class="cctv-cam-grid">
+                  <button class="cctv-cam-card is-active" data-gate="CAR1"><strong>Chốt Ô tô 1</strong><span>Xe hơi · Cánh Tây</span></button>
+                  <button class="cctv-cam-card" data-gate="CAR2"><strong>Chốt Ô tô 2</strong><span>Xe hơi · Cánh Đông</span></button>
+                  <button class="cctv-cam-card" data-gate="EV"><strong>Chốt EV-VIP</strong><span>Ô tô điện · Tây Nam</span></button>
+                  <button class="cctv-cam-card" data-gate="EVMOTO"><strong>Chốt Xe máy điện</strong><span>Trạm sạc · Đông Nam</span></button>
+                </div>
+              </div>
+              <div class="cam-group-block">
+                <div class="cam-group-title">Nhóm Xe máy A – D (4 Chốt)</div>
+                <div class="cctv-cam-grid">
+                  <button class="cctv-cam-card" data-gate="A"><strong>Chốt Khu A</strong><span>Xe máy · Bắc-Tây</span></button>
+                  <button class="cctv-cam-card" data-gate="B"><strong>Chốt Khu B</strong><span>Xe máy · Bắc-Đông</span></button>
+                  <button class="cctv-cam-card" data-gate="C"><strong>Chốt Khu C</strong><span>Xe máy · Nam-Tây</span></button>
+                  <button class="cctv-cam-card" data-gate="D"><strong>Chốt Khu D</strong><span>Xe máy · Nam-Đông</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="hub-pane-ceiling" class="hub-pane hidden">
+          <div class="sub-toolbar">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Khu vực quét</span>
+              <select id="ceiling-zone-select" class="ceiling-zone-select">
+                <option value="CAR-1">Khu Ô tô 1 — Cánh Tây (48 ô)</option>
+                <option value="CAR-2">Khu Ô tô 2 — Cánh Đông (48 ô)</option>
+                <option value="EV-VIP">Khu EV-VIP — Sạc Ô tô (8 ô)</option>
+                <option value="EV-MOTO">Khu Xe máy điện (20 ô)</option>
+                <option value="ZONE-A">Khu A — Xe máy (48 ô)</option>
+                <option value="ZONE-B">Khu B — Xe máy (48 ô)</option>
+                <option value="ZONE-C">Khu C — Xe máy (48 ô)</option>
+                <option value="ZONE-D">Khu D — Xe máy (48 ô)</option>
+                <option value="ALL_SWEEP">Quét toàn bộ 8 Khu (316 ô)</option>
+              </select>
+            </div>
+            <div class="ctrl-pills">
+              <button id="btn-ceiling-scan" class="btn btn-primary btn-xs">🎯 Quét AI Camera Trần</button>
+              <label class="btn btn-outline btn-xs upload-label">
+                📷 Quét ảnh bãi xe thật
+                <input type="file" id="ceiling-photo-input" accept="image/*" hidden />
+              </label>
+              <button id="btn-spawn-unauth" class="btn btn-outline btn-xs">🚗 Giả lập xe đỗ lậu</button>
+              <label class="ceiling-sync-chk">
+                <input type="checkbox" id="chk-ceiling-autosync" checked />
+                <span>Tự đồng bộ DB</span>
+              </label>
+              <button id="btn-ceiling-auto" class="btn btn-outline btn-xs">Tự quét 10s: TẮT</button>
+            </div>
+          </div>
+
+          <div class="ceiling-ai-body">
+            <div class="ceiling-stage">
+              <img id="ceiling-ai-img" class="ceiling-ai-img hidden" alt="Khung hình AI Camera trên trần đã vẽ ROI" />
+              <div id="ceiling-placeholder" class="ceiling-placeholder">
+                Bấm <b>🎯 Quét AI Camera Trần</b> để chụp góc nhìn trực tiếp từ Camera gắn dưới trần từng khu, phân loại từng ô <b>EMPTY (xanh) / OCCUPIED (đỏ) / DRIFT (cam)</b> và tự đồng bộ Database + Bản đồ 3D.
+              </div>
+            </div>
+            <div class="ceiling-stats-box">
+              <div class="ceiling-kpi-row">
+                <div class="c-kpi"><span>Đã quét</span><strong id="cai-scanned">0</strong></div>
+                <div class="c-kpi c-red"><span>Có xe (AI)</span><strong id="cai-occupied">0</strong></div>
+                <div class="c-kpi c-green"><span>Trống (AI)</span><strong id="cai-available">0</strong></div>
+                <div class="c-kpi c-amber"><span>Sai lệch DB</span><strong id="cai-drift">0</strong></div>
+              </div>
+              <div id="ceiling-ai-summary" class="ceiling-summary muted">Chưa thực hiện lượt quét Camera trần nào.</div>
+              <div id="ceiling-drift-list" class="ceiling-drift-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 5. HỘP THOẠI KIỂM SOÁT AN NINH & THANH TOÁN CỔNG RA                    -->
+  <!-- ====================================================================== -->
+  <div id="checkout-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="panel-title-wrap">
+          <span class="section-pill pill-amber">EXIT CHECKPOINT</span>
+          <h3>Trạm Kiểm Soát An Ninh &amp; Thanh Toán Cổng Ra</h3>
+        </div>
+        <button id="btn-close-modal" class="btn btn-outline btn-sm">Đóng</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <div class="verify-grid">
+            <div class="verify-box">
+              <span class="muted">Biển số lúc VÀO (DB)</span>
+              <strong id="verify-plate-in" class="plate-big">—</strong>
+              <span id="verify-meta" class="muted"></span>
+            </div>
+            <div class="verify-box">
+              <span class="muted">Thời lượng &amp; Phí gửi xe</span>
+              <strong id="verify-fee" class="fee-big">0 đ</strong>
+              <span id="verify-duration" class="muted"></span>
+            </div>
+          </div>
+
+          <div id="verify-img-wrap" class="lpr-preview hidden">
+            <img id="verify-entry-img" alt="Ảnh bằng chứng lúc vào" />
+            <div class="lpr-meta"><strong>Ảnh bằng chứng lúc vào bãi</strong><br/><span class="muted">Đối chiếu khớp phương tiện trước khi mở thanh chắn.</span></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label>Biển số quét tại Cổng Ra (đối chiếu an ninh)</label>
+              <input type="text" id="verify-plate-out" />
+            </div>
+            <div class="form-row">
+              <label>Phương thức thanh toán</label>
+              <select id="verify-pay-method">
+                <option value="VIETQR">Chuyển khoản VietQR (NAPAS 247)</option>
+                <option value="SEPAY">VietQR tự động · SePay Webhook</option>
+                <option value="PAYOS">VietQR tự động · PayOS Webhook</option>
+                <option value="VNPAY">Cổng thanh toán VNPay QR</option>
+                <option value="MOMO">Ví điện tử MoMo</option>
+                <option value="CASH">Tiền mặt</option>
+                <option value="CARD">Thẻ ngân hàng (POS)</option>
+                <option value="MONTHLY_PASS">Vé tháng / VIP (0đ)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-verify-box">
+          <div class="dual-verify-header">
+            <strong>Đối chiếu kép Thuộc tính Xe &amp; Khuôn mặt Tài xế (Chống biển giả)</strong>
+            <label class="btn btn-outline btn-xs upload-label">
+              📷 Tải ảnh cổng ra so khớp Face &amp; Màu xe
+              <input type="file" id="verify-exit-photo-input" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="dual-verify-grid">
+            <div class="dual-col">
+              <div class="dual-col-title">LÚC VÀO (DB)</div>
+              <div class="dual-face-row">
+                <img id="verify-face-in" class="face-snap hidden" alt="Khuôn mặt lúc vào" />
+                <div id="verify-face-in-empty" class="face-snap-empty">Chưa có ảnh mặt</div>
+                <div id="verify-attr-in" class="dual-attr-text">—</div>
+              </div>
+            </div>
+            <div class="dual-col">
+              <div class="dual-col-title">LÚC RA (CAMERA CỔNG RA)</div>
+              <div class="dual-face-row">
+                <img id="verify-face-out" class="face-snap hidden" alt="Khuôn mặt lúc ra" />
+                <div id="verify-face-out-empty" class="face-snap-empty">Tải ảnh để đối chiếu</div>
+                <div id="verify-attr-out" class="dual-attr-text muted">Chờ ảnh cổng ra (hoặc xác nhận thủ công)</div>
+              </div>
+            </div>
+          </div>
+          <div id="verify-dual-status" class="dual-status-bar hidden"></div>
+        </div>
+
+        <div id="verify-free-demo-bar" class="vietqr-free-bar hidden">
+          <span>Xe khách vãng lai mới vào dưới 15 phút (miễn phí 0 đ).</span>
+          <button id="btn-sim-2h" class="btn btn-outline btn-xs">⏱ Giả lập đã gửi 2 giờ (sinh VietQR thu phí)</button>
+        </div>
+
+        <div id="vietqr-panel" class="vietqr-panel hidden">
+          <div class="vietqr-left">
+            <div class="vietqr-card">
+              <img id="vietqr-img" class="vietqr-img" alt="Mã VietQR NAPAS 247 động" />
+              <canvas id="vietqr-canvas" class="vietqr-canvas hidden"></canvas>
+              <div class="vietqr-brand-tag">VIETQR · NAPAS 247</div>
+            </div>
+          </div>
+          <div class="vietqr-right">
+            <div id="vietqr-status-pill" class="vietqr-status is-pending">
+              ⏳ Đang chờ tín hiệu Webhook (SePay / PayOS / VNPay / MoMo)...
+            </div>
+            <div class="vietqr-info-list">
+              <div><span class="muted">Ngân hàng:</span> <strong id="vqr-bank">—</strong></div>
+              <div><span class="muted">Số tài khoản:</span> <strong id="vqr-acc-no">—</strong></div>
+              <div><span class="muted">Chủ tài khoản:</span> <strong id="vqr-acc-name">—</strong></div>
+              <div><span class="muted">Số tiền chính xác:</span> <strong id="vqr-amount" class="vqr-amt">0 đ</strong></div>
+              <div class="vqr-content-row">
+                <div><span class="muted">Nội dung CK (Mã vé):</span> <code id="vqr-content">—</code></div>
+                <button id="btn-copy-vqr" class="btn btn-outline btn-xs">Copy</button>
+              </div>
+              <div class="vqr-emv-row">
+                <span class="muted">Webhook:</span>
+                <code id="vqr-webhook-url">/api/payments/webhook/sepay</code>
+              </div>
+            </div>
+            <div class="vietqr-webhook-bar">
+              <select id="vqr-webhook-provider" class="vqr-provider-select">
+                <option value="SEPAY">SePay</option>
+                <option value="PAYOS">PayOS</option>
+                <option value="VNPAY">VNPay</option>
+                <option value="MOMO">MoMo</option>
+              </select>
+              <button id="btn-sim-webhook-paid" class="btn btn-primary btn-xs">
+                ⚡ Nhận Webhook "Đã thanh toán" &amp; Mở Barrier
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="verify-alert" class="alert hidden"></div>
+
+        <div class="modal-actions">
+          <div class="modal-actions-left">
+            <button id="btn-test-mismatch" class="btn btn-outline btn-xs">Thử Sai biển số</button>
+            <button id="btn-test-fraud-attr" class="btn btn-outline btn-xs">🚨 Thử Biển giả (Khác màu/loại)</button>
+          </div>
+          <button id="btn-confirm-checkout" class="btn btn-success">Xác nhận Hợp lệ &amp; Mở Barrier Ra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/dashboard.js?v=32"></script>
+</body>
+</html>

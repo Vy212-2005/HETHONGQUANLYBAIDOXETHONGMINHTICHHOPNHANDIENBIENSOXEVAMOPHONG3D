@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập Hệ thống — GRAND RIVER CENTER SMART PARKING</title>
+  <style>
+    :root {
+      --bg: #070c18;
+      --panel: #101a2e;
+      --soft: #0b1324;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --cyan: #06b6d4;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #13254a 0%, var(--bg) 56%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 56px rgba(2, 6, 23, 0.55);
+    }
+    .brand-head { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;
+    }
+    .brand-head h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand-head p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .portal-section-title {
+      font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+    }
+    .portal-cards { display: flex; flex-direction: column; gap: 10px; }
+    .portal-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 15px; border-radius: 12px; background: var(--soft); border: 1px solid #26354d;
+      color: var(--text); cursor: pointer; text-align: left; transition: all 0.16s ease;
+    }
+    .portal-btn:hover { transform: translateY(-1px); border-color: var(--primary); background: #14223c; }
+    .portal-btn.p-admin { border-left: 4px solid var(--amber); }
+    .portal-btn.p-guard { border-left: 4px solid var(--emerald); }
+    .portal-btn.p-cust { border-left: 4px solid var(--cyan); }
+    .portal-left { display: flex; flex-direction: column; gap: 4px; }
+    .portal-left strong { font-size: 0.94rem; }
+    .portal-left span { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+    .portal-url {
+      font-family: Consolas, monospace; font-size: 0.74rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; background: rgba(59, 130, 246, 0.16); color: #93c5fd;
+      white-space: nowrap;
+    }
+    .p-admin .portal-url { background: rgba(245, 158, 11, 0.16); color: #fde68a; }
+    .p-guard .portal-url { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .p-cust .portal-url { background: rgba(6, 182, 212, 0.16); color: #67e8f9; }
+
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--soft); padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted); font-size: 0.82rem; font-weight: 700;
+      padding: 8px; border-radius: 8px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .form-pane { display: flex; flex-direction: column; gap: 12px; }
+    .form-row { display: flex; flex-direction: column; gap: 5px; }
+    .form-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    input {
+      background: #070d1a; color: var(--text); border: 1px solid #334155;
+      border-radius: 9px; padding: 10px 12px; font-size: 0.88rem; width: 100%;
+    }
+    input:focus { outline: none; border-color: var(--cyan); }
+    .btn {
+      border: none; border-radius: 9px; padding: 11px 14px; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; color: #fff; background: var(--primary); width: 100%;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-success { background: var(--emerald); color: #052e16; }
+
+    .alert { padding: 10px 12px; border-radius: 9px; font-size: 0.8rem; line-height: 1.45; }
+    .alert-err { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); color: #fca5a5; }
+    .alert-ok { background: rgba(34, 197, 94, 0.16); border: 1px solid #22c55e; color: #86efac; }
+    .hidden { display: none !important; }
+    .foot-note { font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; line-height: 1.5; }
+    @media (max-width: 820px) { .shell { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <!-- CỘT TRÁI: CHỌN NHANH 3 CỔNG PHÂN TÁCH HOÀN TOÀN -->
+    <section class="card">
+      <div class="brand-head">
+        <div class="brand-logo">🅿️</div>
+        <div>
+          <h1>GRAND RIVER CENTER — SMART PARKING 3D</h1>
+          <p>Hệ thống quản lý bãi đỗ xe thông minh · Phân tách 2 Cổng RBAC độc lập (JWT HS256)</p>
+        </div>
+      </div>
+
+      <div class="portal-section-title">Chọn vai trò để đăng nhập vào đúng Cổng làm việc riêng:</div>
+
+      <div class="portal-cards">
+        <button class="portal-btn p-guard" data-u="gate_operator" data-p="gate123">
+          <div class="portal-left">
+            <strong>🛡️ Trạm Bảo vệ / Thu ngân (Operator)</strong>
+            <span>Mô phỏng 3D Digital Twin, kiểm soát cổng ALPR vào/ra, đối chiếu Face/Màu xe, CCTV 16 kênh &amp; Camera trần AI.</span>
+            <span style="color:#6ee7b7">Tài khoản mẫu: <b>gate_operator</b> / <b>gate123</b></span>
+          </div>
+          <span class="portal-url">/guard</span>
+        </button>
+
+        <button class="portal-btn p-cust" data-u="customer" data-p="customer123">
+          <div class="portal-left">
+            <strong>🚗 Cổng Khách gửi xe (Customer)</strong>
+            <span>Ứng dụng Find My Car: nhập biển số tìm vị trí xe, xem đường đi bộ 2D từ sảnh TTTM &amp; thanh toán trước VietQR.</span>
+            <span style="color:#67e8f9">Tài khoản mẫu: <b>customer</b> / <b>customer123</b></span>
+          </div>
+          <span class="portal-url">/customer</span>
+        </button>
+      </div>
+
+      <div class="foot-note">
+        Mỗi vai trò sau khi xác thực JWT sẽ tự động mở đúng cổng chuyên biệt (<b>/guard</b> cho Bảo vệ / Thu ngân hoặc <b>/customer</b> cho Khách gửi xe) và bị chặn <b>HTTP 403 Forbidden</b> nếu truy cập trái phép API của vai trò khác.
+      </div>
+    </section>
+
+    <!-- CỘT PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ KHÁCH -->
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login-btn">Đăng nhập</button>
+        <button class="tab-btn" id="tab-reg-btn">Đăng ký Khách gửi xe</button>
+      </div>
+
+      <div id="msg-box" class="alert hidden"></div>
+
+      <form id="login-form" class="form-pane">
+        <div class="form-row">
+          <label>Tên đăng nhập</label>
+          <input type="text" id="login-user" required placeholder="gate_operator / customer" />
+        </div>
+        <div class="form-row">
+          <label>Mật khẩu</label>
+          <input type="password" id="login-pass" required placeholder="Nhập mật khẩu..." />
+        </div>
+        <button type="submit" class="btn">🔐 Đăng nhập &amp; Vào đúng Cổng vai trò</button>
+      </form>
+
+      <form id="reg-form" class="form-pane hidden">
+        <div class="form-row">
+          <label>Họ và tên khách hàng</label>
+          <input type="text" id="reg-name" required placeholder="VD: Nguyễn Minh Anh" />
+        </div>
+        <div class="form-row">
+          <label>Tên đăng nhập mới</label>
+          <input type="text" id="reg-user" required placeholder="VD: minh_anh" />
+        </div>
+        <div class="form-row">
+          <label>Mật khẩu (tối thiểu 4 ký tự)</label>
+          <input type="password" id="reg-pass" required minlength="4" placeholder="Nhập mật khẩu..." />
+        </div>
+        <button type="submit" class="btn btn-success">✨ Tạo tài khoản Khách &amp; Mở Cổng Find My Car</button>
+      </form>
+
+      <div class="foot-note">
+        Bạn cũng có thể mở trực tiếp <a href="/customer" style="color:#38bdf8">Kiosk Tìm xe Khách vãng lai (/customer)</a> hoặc <a href="/docs" target="_blank" style="color:#93c5fd">Tài liệu Swagger API (/docs)</a>.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOKEN_KEY = "grc_jwt_token";
+    const msgBox = document.getElementById("msg-box");
+    const loginForm = document.getElementById("login-form");
+    const regForm = document.getElementById("reg-form");
+
+    function showMsg(text, isErr = true) {
+      msgBox.textContent = text;
+      msgBox.className = `alert ${isErr ? "alert-err" : "alert-ok"}`;
+    }
+
+    function redirectByRole(role) {
+      const r = (role || "").toUpperCase();
+      if (r === "OPERATOR") window.location.href = "/guard";
+      else window.location.href = "/customer";
+    }
+
+    // Kiểm tra thông báo lỗi chuyển hướng từ các cổng (nếu không đủ quyền)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error") === "staff_only") {
+      showMsg("Trạm trực cổng /guard chỉ dành riêng cho Bảo vệ / Thu ngân (OPERATOR).", true);
+    }
+
+    // Nếu đã có JWT hợp lệ và không phải bấm "Chuyển tài khoản" -> tự đưa về đúng cổng!
+    (async () => {
+      if (params.get("switch") === "1" || params.get("error")) return;
+      const tok = localStorage.getItem(TOKEN_KEY);
+      if (!tok) return;
+      try {
+        const res = await fetch("/api/auth/me", { headers: { Authorization: `Bearer ${tok}` } });
+        if (res.ok) {
+          const data = await res.json();
+          redirectByRole(data.user.role);
+        }
+      } catch {}
+    })();
+
+    async function doLogin(username, password) {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showMsg(data.detail?.message || data.detail || "Đăng nhập thất bại.", true);
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, data.access_token);
+      showMsg(`Đăng nhập thành công (${data.user.role_label})! Đang chuyển sang cổng riêng...`, false);
+      setTimeout(() => redirectByRole(data.user.role), 350);
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      doLogin(document.getElementById("login-user").value.trim(), document.getElementById("login-pass").value);
+    });
+
+    regForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: document.getElementById("reg-name").value.trim(),
+          username: document.getElementById("reg-user").value.trim(),
+          password: document.getElementById("reg-pass").value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showMsg(data.detail?.message || data.detail || "Đăng ký thất bại.", true);
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, data.access_token);
+      showMsg("Tạo tài khoản Khách thành công! Đang mở Cổng Khách gửi xe...", false);
+      setTimeout(() => redirectByRole("CUSTOMER"), 350);
+    });
+
+    document.querySelectorAll(".portal-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const u = btn.dataset.u;
+        const p = btn.dataset.p;
+        document.getElementById("login-user").value = u;
+        document.getElementById("login-pass").value = p;
+        doLogin(u, p);
+      });
+    });
+
+    document.getElementById("tab-login-btn").addEventListener("click", () => {
+      document.getElementById("tab-login-btn").classList.add("active");
+      document.getElementById("tab-reg-btn").classList.remove("active");
+      loginForm.classList.remove("hidden");
+      regForm.classList.add("hidden");
+    });
+    document.getElementById("tab-reg-btn").addEventListener("click", () => {
+      document.getElementById("tab-reg-btn").classList.add("active");
+      document.getElementById("tab-login-btn").classList.remove("active");
+      regForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>

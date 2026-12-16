@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     """Cấu hình toàn cục của ứng dụng."""
 
     APP_NAME: str = "Smart Parking 3D Digital Twin - Grand River Center"
-    APP_HOST: str = "127.0.0.1"
+    APP_HOST: str = "0.0.0.0"
     APP_PORT: int = 8000
     DEBUG: bool = True
 
@@ -34,6 +34,22 @@ class Settings(BaseSettings):
 
     # Thư mục lưu ảnh bằng chứng xe vào/ra
     CAPTURE_DIR: str = str(BASE_DIR / "data" / "captures")
+
+    # Cấu hình Thanh toán VietQR chuẩn NAPAS 247 & Webhook (SePay / PayOS / VNPay / MoMo)
+    # Có thể ghi đè trực tiếp trong file `.env` bằng tài khoản ngân hàng & khóa bí mật thật
+    VIETQR_BANK_BIN: str = "970422"  # MB Bank (970436=VCB, 970407=TCB, 970418=BIDV, 970416=ACB)
+    VIETQR_BANK_SHORT_NAME: str = "MB"
+    VIETQR_ACCOUNT_NO: str = "0987654321"
+    VIETQR_ACCOUNT_NAME: str = "GRAND RIVER CENTER PARKING"
+    SEPAY_WEBHOOK_API_KEY: str = ""
+    PAYOS_CHECKSUM_KEY: str = ""
+    VNPAY_HASH_SECRET: str = ""
+    MOMO_SECRET_KEY: str = ""
+
+    # Cấu hình Xác thực JWT & Phân quyền RBAC (ADMIN / OPERATOR / CUSTOMER)
+    JWT_SECRET_KEY: str = "grc-smart-parking-jwt-secret-2026-change-in-prod"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_EXPIRE_MINUTES: int = 480  # 8 giờ làm việc / ca trực
 
     model_config = SettingsConfigDict(
         env_file=str(BASE_DIR / ".env"),

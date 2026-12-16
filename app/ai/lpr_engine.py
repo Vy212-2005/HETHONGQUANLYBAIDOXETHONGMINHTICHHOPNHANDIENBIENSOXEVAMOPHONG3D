@@ -34,6 +34,11 @@ from app.ai.preprocessor import (
     enhance_plate_crop,
     split_plate_lines,
 )
+from app.ai.vehicle_vision import (
+    classify_vehicle_attributes,
+    detect_coco_vehicles_and_persons,
+    extract_driver_face_snapshot,
+)
 from app.config import settings
 from app.schemas.parking import LPRResultSchema
 
@@ -130,6 +135,57 @@ def normalize_vn_plate(raw_text: str) -> Tuple[str, bool]:
         return f"{province}{series}-{formatted_digits}", True
 
     return fixed, False
+
+
+def detect_vehicle_color(
+    image_bgr: np.ndarray, bbox: Optional[Tuple[int, int, int, int]]
+) -> Tuple[str, str]:
+    """
+    Trích xuất màu sơn thân xe chủ đạo (HSV) từ vùng thân xe bao quanh biển số
+    để đồng bộ màu sơn xe 3D khớp với ảnh camera thực tế.
+    """
+    h, w = image_bgr.shape[:2]
+    if bbox is not None:
+        x1, y1, x2, y2 = bbox
+        bw, bh = max(1, x2 - x1), max(1, y2 - y1)
+        # Lấy mẫu dải thân xe nằm phía trên & hai bên biển số
+        sx1, sx2 = max(0, x1 - bw), min(w, x2 + bw)
+        sy1, sy2 = max(0, y1 - int(bh * 1.8)), min(h, y2 + int(bh * 0.6))
+        roi = image_bgr[sy1:sy2, sx1:sx2]
+        if roi.size == 0:
+            roi = image_bgr
+    else:
+        roi = image_bgr
+
+    small = cv2.resize(roi, (48, 48), interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV).reshape(-1, 3)
+
+    # Phân loại nhanh sang bảng màu sơn xe phổ biến (tối ưu độ tương phản đẹp trên 3D)
+    s_med = float(np.median(hsv[:, 1]))
+    v_med = float(np.median(hsv[:, 2]))
+    if s_med < 38:
+        if v_med > 185:
+            return "#f1efe7", "Trắng"
+        if v_med < 68:
+            return "#334155", "Đen"
+        return "#94a3b8", "Bạc / Xám"
+
+    # Lấy màu có độ bão hòa cao nhất (tránh nền đường xám)
+    sat_mask = hsv[:, 1] >= 45
+    h_vals = hsv[sat_mask, 0] if np.any(sat_mask) else hsv[:, 0]
+    h_med = float(np.median(h_vals))
+
+    if h_med < 10 or h_med >= 168:
+        return "#f47265", "Đỏ"
+    if h_med < 23:
+        return "#f59e56", "Cam"
+    if h_med < 36:
+        return "#f7c948", "Vàng"
+    if h_med < 85:
+        return "#52c48c", "Xanh lá"
+    if h_med < 130:
+        return "#56b4e9", "Xanh dương"
+    return "#a88beb", "Tím"
 
 
 class LPREngine:
@@ -362,8 +418,26 @@ class LPREngine:
         final_conf = round(float(det_conf * 0.4 + ocr_conf * 0.6), 4) if raw_text else round(float(det_conf * 0.4), 4)
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
-        # Bước 5: Lưu ảnh bằng chứng có khung kết quả
-        label_draw = f"{plate_number or raw_text or 'PLATE'} [{plate_layout}]"
+        # Bước 5: Vehicle Attributes AI (Loại xe, Kiểu dáng, Hãng, Màu sơn) + Face Snapshot Matching AI
+        vehicles, persons = detect_coco_vehicles_and_persons(image_bgr)
+        attrs = classify_vehicle_attributes(
+            image_bgr=image_bgr,
+            plate_bbox=bbox,
+            plate_number=plate_number or raw_text,
+            plate_layout=plate_layout,
+            vehicles=vehicles,
+        )
+        face_info = extract_driver_face_snapshot(
+            image_bgr=image_bgr,
+            plate_bbox=bbox,
+            vehicle_bbox=attrs.get("vehicle_bbox"),
+            persons=persons,
+            prefix=f"face_{prefix}",
+        )
+        v_color_hex = attrs["color_hex"]
+        v_color_name = attrs["color_name"]
+
+        label_draw = f"{plate_number or raw_text or 'PLATE'} [{attrs['body_style']} | {v_color_name}]"
         image_url = self._save_annotated_capture(image_bgr, bbox, label_draw, prefix=prefix)
 
         return LPRResultSchema(
@@ -377,6 +451,15 @@ class LPREngine:
             engine_used=engine_used,
             annotated_image_url=image_url,
             is_valid_vn_format=is_valid,
+            detected_vehicle_type=attrs["vehicle_type"],
+            vehicle_color=v_color_hex,
+            vehicle_color_name=v_color_name,
+            vehicle_body_style=attrs["body_style"],
+            vehicle_brand=attrs["brand"],
+            vehicle_bbox=attrs["vehicle_bbox"],
+            face_image_url=face_info["face_image_url"],
+            face_source=face_info["face_source"],
+            face_embedding_json=face_info["face_embedding_json"],
         )
 
 

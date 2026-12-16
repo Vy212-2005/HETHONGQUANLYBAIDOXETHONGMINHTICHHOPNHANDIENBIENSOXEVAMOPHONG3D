@@ -8,6 +8,7 @@ và trả về sự kiện chuẩn để phát tán ngay lập tức sang mô ph
 
 from __future__ import annotations
 
+import json
 import math
 import uuid
 from datetime import datetime
@@ -17,6 +18,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.ai.lpr_engine import normalize_vn_plate
+from app.ai.vehicle_vision import compare_face_embeddings, compare_vehicle_attributes
 from app.database.models import (
     Camera,
     LPRRecognitionLog,
@@ -124,6 +126,13 @@ def _session_to_schema(session: ParkingSession) -> SessionResponse:
         entry_confidence=session.entry_confidence,
         entry_image_url=session.entry_image_path,
         exit_image_url=session.exit_image_path,
+        vehicle_color_in=session.vehicle_color_in,
+        vehicle_color_name_in=session.vehicle_color_name_in,
+        vehicle_body_style_in=session.vehicle_body_style_in,
+        vehicle_brand_in=session.vehicle_brand_in,
+        entry_face_image_url=session.entry_face_image_path,
+        exit_face_image_url=session.exit_face_image_path,
+        face_match_score=session.face_match_score,
     )
 
 
@@ -182,7 +191,7 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
     plate = _clean_plate_input(payload.plate_number)
     camera = db.query(Camera).filter(Camera.camera_code == payload.camera_code).first()
 
-    # [BƯỚC 2] Tra cứu hoặc tạo mới phương tiện
+    # [BƯỚC 2] Tra cứu hoặc tạo mới phương tiện (cập nhật loại xe theo lựa chọn thực tế tại cổng)
     vehicle = db.query(Vehicle).filter(Vehicle.plate_number == plate).first()
     if not vehicle:
         vehicle = Vehicle(
@@ -191,6 +200,9 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
             membership_type="GUEST",
         )
         db.add(vehicle)
+        db.flush()
+    elif vehicle.vehicle_type != payload.vehicle_type:
+        vehicle.vehicle_type = payload.vehicle_type
         db.flush()
 
     # Chặn ngay nếu xe nằm trong danh sách đen (BLACKLIST)
@@ -252,7 +264,41 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
                 .order_by(ParkingSlot.slot_code.asc())
                 .first()
             )
-        # Nếu không phải VIP hoặc khu EV-VIP đã hết, chọn ô trống khớp loại xe (ưu tiên tầng thấp P1 -> P2 -> P3)
+        # Ánh xạ 8 Chốt kiểm soát -> Đúng Khu của chốt đó (tách biệt hoàn toàn Ô tô, Xe máy & Xe máy điện)
+        if not selected_slot:
+            if vehicle.vehicle_type == "E_MOTORBIKE":
+                gate_preferred_zone = "EV-MOTO"
+            elif vehicle.vehicle_type == "CAR":
+                gate_preferred_zone = {
+                    "CAM-CAR1-IN": "CAR-1",
+                    "CAM-CAR2-IN": "CAR-2",
+                    "CAM-EV-IN":   "EV-VIP",
+                    "CAM-A-IN":    "CAR-1",
+                    "CAM-B-IN":    "CAR-1",
+                    "CAM-C-IN":    "CAR-2",
+                }.get(payload.camera_code)
+            else:
+                gate_preferred_zone = {
+                    "CAM-A-IN": "ZONE-A",
+                    "CAM-B-IN": "ZONE-B",
+                    "CAM-C-IN": "ZONE-C",
+                    "CAM-D-IN": "ZONE-D",
+                }.get(payload.camera_code)
+
+            if gate_preferred_zone:
+                selected_slot = (
+                    db.query(ParkingSlot)
+                    .join(ParkingZone)
+                    .options(joinedload(ParkingSlot.zone))
+                    .filter(
+                        ParkingZone.code == gate_preferred_zone,
+                        ParkingZone.vehicle_type_allowed == vehicle.vehicle_type,
+                        ParkingSlot.status == "AVAILABLE",
+                    )
+                    .order_by(ParkingSlot.slot_code.asc())
+                    .first()
+                )
+        # Nếu khu ưu tiên đã đầy (hoặc là xe máy -> ZONE-D), tự động chuyển sang khu trống kế tiếp cùng loại xe
         if not selected_slot:
             selected_slot = (
                 db.query(ParkingSlot)
@@ -263,7 +309,7 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
                     ParkingZone.code != "EV-VIP",
                     ParkingSlot.status == "AVAILABLE",
                 )
-                .order_by(ParkingSlot.pos_y.asc(), ParkingSlot.slot_code.asc())
+                .order_by(ParkingZone.code.asc(), ParkingSlot.slot_code.asc())
                 .first()
             )
 
@@ -281,6 +327,18 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
     selected_slot.status = "OCCUPIED"
     selected_slot.updated_at = now
 
+    # Thuộc tính mặc định đồng bộ nếu Check-in thủ công chưa tải ảnh
+    default_body = {
+        "CAR": "Sedan",
+        "MOTORBIKE": "Xe tay ga",
+        "E_MOTORBIKE": "Xe máy điện",
+    }.get(vehicle.vehicle_type, "Sedan")
+    default_brand = {
+        "CAR": "VinFast / Toyota",
+        "MOTORBIKE": "Honda / Yamaha",
+        "E_MOTORBIKE": "VinFast Klara / Evo",
+    }.get(vehicle.vehicle_type, "VinFast")
+
     session_obj = ParkingSession(
         ticket_code=ticket_code,
         vehicle_id=vehicle.id,
@@ -289,6 +347,12 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
         plate_snapshot_in=plate,
         entry_image_path=payload.entry_image_path,
         entry_confidence=payload.confidence,
+        vehicle_color_in=payload.vehicle_color,
+        vehicle_color_name_in=payload.vehicle_color_name,
+        vehicle_body_style_in=payload.vehicle_body_style or default_body,
+        vehicle_brand_in=payload.vehicle_brand or default_brand,
+        entry_face_image_path=payload.entry_face_image_path,
+        entry_face_embedding_json=payload.entry_face_embedding_json,
         entry_time=now,
         status="ACTIVE",
     )
@@ -317,6 +381,7 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
         "ticket_code": ticket_code,
         "plate_number": plate,
         "vehicle_type": vehicle.vehicle_type,
+        "vehicle_color": payload.vehicle_color,
         "membership_type": vehicle.membership_type,
         "camera_code": payload.camera_code,
         "slot": {
@@ -331,15 +396,81 @@ def process_checkin(db: Session, payload: CheckInRequest) -> Tuple[SessionRespon
             "rot_y": selected_slot.rot_y,
         },
         "data_flow_trace": [
-            f"1. Input ({payload.engine_used}): {plate} (conf={payload.confidence:.2f})",
-            f"2. Vehicle DB: #{vehicle.id} ({vehicle.membership_type})",
-            f"3. Slot Allocator: {selected_slot.slot_code} ({selected_slot.pos_x:.1f}, {selected_slot.pos_y:.1f}, {selected_slot.pos_z:.1f})",
-            f"4. Session Created: {ticket_code}",
-            "5. WebSocket Push -> 3D Digital Twin (Mở Barrier & Xe vào ô)",
+            f"Input ({payload.engine_used}): {plate} · {vehicle.vehicle_type} (conf={payload.confidence:.2f})",
+            f"Vehicle DB: #{vehicle.id} ({vehicle.membership_type})",
+            f"Slot Allocator: {selected_slot.slot_code} ({selected_slot.pos_x:.1f}, {selected_slot.pos_y:.1f}, {selected_slot.pos_z:.1f})",
+            f"Session Created: {ticket_code}",
+            f"WebSocket Push -> 3D Digital Twin (Mở Barrier & {vehicle.vehicle_type} chạy vào ô)",
         ],
     }
 
     return _session_to_schema(session_obj), ws_event
+
+
+def preview_checkout_verification(
+    db: Session,
+    plate_number: Optional[str] = None,
+    ticket_code: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Bước 1 của quy trình Kiểm soát An ninh Cổng Ra (chưa mở Barrier, chưa chốt phiên):
+    Tra cứu phiên ACTIVE, tính trước thời lượng & tiền phí để nhân viên / hệ thống
+    đối chiếu biển số lúc vào vs lúc ra và xác nhận thanh toán trước khi cho xe qua cổng.
+    """
+    if not plate_number and not ticket_code:
+        raise ParkingBusinessError("Cần cung cấp biển số xe hoặc mã vé để kiểm tra cổng ra.", status_code=400)
+
+    query = (
+        db.query(ParkingSession)
+        .options(
+            joinedload(ParkingSession.vehicle),
+            joinedload(ParkingSession.slot).joinedload(ParkingSlot.zone),
+        )
+        .filter(ParkingSession.status == "ACTIVE")
+    )
+    clean_plate = _clean_plate_input(plate_number) if plate_number else None
+    if ticket_code:
+        session_obj = query.filter(ParkingSession.ticket_code == ticket_code.strip()).first()
+    else:
+        session_obj = query.filter(ParkingSession.plate_snapshot_in == clean_plate).first()
+
+    if not session_obj:
+        target = ticket_code or clean_plate
+        raise ParkingBusinessError(f"Không tìm thấy xe đang gửi trong bãi khớp với '{target}'.", status_code=404)
+
+    now = datetime.now()
+    duration_minutes, fee_amount = calculate_parking_fee(
+        db=db,
+        vehicle_type=session_obj.vehicle.vehicle_type,
+        membership_type=session_obj.vehicle.membership_type,
+        entry_time=session_obj.entry_time,
+        exit_time=now,
+    )
+
+    return {
+        "session_id": session_obj.id,
+        "ticket_code": session_obj.ticket_code,
+        "plate_in": session_obj.plate_snapshot_in,
+        "slot_id": session_obj.slot.id,
+        "slot_code": session_obj.slot.slot_code,
+        "zone_code": session_obj.slot.zone.code,
+        "floor_level": session_obj.slot.zone.floor_level,
+        "vehicle_type": session_obj.vehicle.vehicle_type,
+        "membership_type": session_obj.vehicle.membership_type,
+        "entry_time": session_obj.entry_time.isoformat(),
+        "duration_minutes": duration_minutes,
+        "fee_amount": fee_amount,
+        "entry_image_url": session_obj.entry_image_path,
+        "vehicle_color_in": session_obj.vehicle_color_in,
+        "vehicle_color_name_in": session_obj.vehicle_color_name_in,
+        "vehicle_body_style_in": session_obj.vehicle_body_style_in,
+        "vehicle_brand_in": session_obj.vehicle_brand_in,
+        "entry_face_image_url": session_obj.entry_face_image_path,
+        "has_entry_face_embedding": bool(session_obj.entry_face_embedding_json),
+        "recommended_payment_method": "MONTHLY_PASS"
+        if session_obj.vehicle.membership_type in ("MONTHLY", "VIP")
+        else "VIETQR",
+    }
 
 
 def process_checkout(db: Session, payload: CheckOutRequest) -> Tuple[SessionResponse, Dict[str, Any]]:
@@ -389,6 +520,31 @@ def process_checkout(db: Session, payload: CheckOutRequest) -> Tuple[SessionResp
             error_code="PLATE_MISMATCH",
         )
 
+    # [BƯỚC 2b] Đối chiếu kép Thuộc tính xe (Loại xe, Màu sơn, Kiểu dáng) & Khuôn mặt tài xế chống gắn biển giả
+    attr_check = compare_vehicle_attributes(
+        entry_type=session_obj.vehicle.vehicle_type,
+        entry_color_name=session_obj.vehicle_color_name_in,
+        entry_body_style=session_obj.vehicle_body_style_in,
+        exit_type=payload.exit_vehicle_type,
+        exit_color_name=payload.exit_color_name,
+        exit_body_style=payload.exit_body_style,
+    )
+    face_match_info: Dict[str, Any] = {"available": False, "similarity": None, "percent": None, "verdict": "UNAVAILABLE"}
+    if session_obj.entry_face_embedding_json and payload.exit_face_embedding_json:
+        try:
+            emb_in = json.loads(session_obj.entry_face_embedding_json)
+            emb_out = json.loads(payload.exit_face_embedding_json)
+            face_match_info = compare_face_embeddings(emb_in, emb_out)
+        except Exception:
+            pass
+
+    if attr_check["fraud_alert"] and not payload.override_fraud_alert:
+        raise ParkingBusinessError(
+            " | ".join(attr_check["mismatches"]) + " — Khóa cứng Barrier chống gian lận biển số giả!",
+            status_code=409,
+            error_code="VEHICLE_FRAUD_MISMATCH",
+        )
+
     # [BƯỚC 3] Tính phí gửi xe
     now = datetime.now()
     duration_minutes, fee_amount = calculate_parking_fee(
@@ -399,23 +555,41 @@ def process_checkout(db: Session, payload: CheckOutRequest) -> Tuple[SessionResp
         exit_time=now,
     )
 
-    # [BƯỚC 4 & 5] Ghi thanh toán, giải phóng ô đỗ và hoàn tất phiên
+    # [BƯỚC 4 & 5] Ghi thanh toán (cập nhật giao dịch PENDING nếu đã sinh VietQR trước đó), giải phóng ô đỗ và hoàn tất phiên
     pay_method = "MONTHLY_PASS" if session_obj.vehicle.membership_type in ("MONTHLY", "VIP") else payload.payment_method
     tx_ref = f"PAY-{now.strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:6].upper()}"
 
-    payment = PaymentTransaction(
-        session_id=session_obj.id,
-        amount=fee_amount,
-        payment_method=pay_method,
-        payment_status="PAID",
-        transaction_ref=tx_ref,
-        paid_at=now,
+    pending_payment = (
+        db.query(PaymentTransaction)
+        .filter(
+            PaymentTransaction.session_id == session_obj.id,
+            PaymentTransaction.payment_status == "PENDING",
+        )
+        .first()
     )
-    db.add(payment)
+    if pending_payment:
+        pending_payment.amount = fee_amount
+        pending_payment.payment_method = pay_method
+        pending_payment.payment_status = "PAID"
+        pending_payment.transaction_ref = tx_ref
+        pending_payment.paid_at = now
+    else:
+        payment = PaymentTransaction(
+            session_id=session_obj.id,
+            amount=fee_amount,
+            payment_method=pay_method,
+            payment_status="PAID",
+            transaction_ref=tx_ref,
+            paid_at=now,
+        )
+        db.add(payment)
 
     session_obj.exit_camera_id = camera.id if camera else None
     session_obj.plate_snapshot_out = plate_out
     session_obj.exit_image_path = payload.exit_image_path
+    session_obj.exit_face_image_path = payload.exit_face_image_path
+    if face_match_info.get("similarity") is not None:
+        session_obj.face_match_score = float(face_match_info["similarity"])
     session_obj.exit_confidence = payload.confidence
     session_obj.exit_time = now
     session_obj.duration_minutes = duration_minutes
@@ -463,11 +637,11 @@ def process_checkout(db: Session, payload: CheckOutRequest) -> Tuple[SessionResp
             "rot_y": slot.rot_y,
         },
         "data_flow_trace": [
-            f"1. Exit Verify: {plate_out} khớp phiên {session_obj.ticket_code}",
-            f"2. Fee Engine: {duration_minutes} phút -> {fee_amount:,} VNĐ ({pay_method})",
-            f"3. Payment DB: {tx_ref} (PAID)",
-            f"4. Slot Released: {slot.slot_code} -> AVAILABLE",
-            "5. WebSocket Push -> 3D Digital Twin (Xe rời ô & Mở Barrier cổng ra)",
+            f"Exit Verify: {plate_out} khớp phiên {session_obj.ticket_code}",
+            f"Fee Engine: {duration_minutes} phút -> {fee_amount:,} VNĐ ({pay_method})",
+            f"Payment DB: {tx_ref} (PAID)",
+            f"Slot Released: {slot.slot_code} -> AVAILABLE",
+            "WebSocket Push -> 3D Digital Twin (Xe rời ô & Mở Barrier cổng ra)",
         ],
     }
 
