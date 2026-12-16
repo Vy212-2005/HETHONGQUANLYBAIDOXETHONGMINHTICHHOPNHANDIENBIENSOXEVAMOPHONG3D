@@ -184,6 +184,13 @@ async def api_update_slot_status(
 # 3. AI NHẬN DIỆN BIỂN SỐ (LPR) + TRẠNG THÁI MODEL + DEMO TEST GALLERY + RTSP
 # ==============================================================================
 TEST_IMAGES_DIR = BASE_DIR / "data" / "datasets" / "vn_lpr_standardized" / "images" / "test"
+CLOUD_DEMO_IMAGES_DIR = BASE_DIR / "assets" / "demo_samples"
+
+
+def _resolve_demo_images_dir() -> Path:
+    if TEST_IMAGES_DIR.exists() and any(TEST_IMAGES_DIR.iterdir()):
+        return TEST_IMAGES_DIR
+    return CLOUD_DEMO_IMAGES_DIR
 
 
 @router.get("/ai/status", summary="Trạng thái mô hình AI YOLO11s & thiết bị GPU/CPU")
@@ -193,9 +200,10 @@ def api_ai_status():
 
 @router.get("/demo/sample-images", summary="Danh sách ảnh camera bãi xe thật từ tập Test để Demo nhanh")
 def api_list_demo_images(limit: int = 24):
-    if not TEST_IMAGES_DIR.exists():
+    demo_dir = _resolve_demo_images_dir()
+    if not demo_dir.exists():
         return {"available": False, "images": []}
-    files = sorted([p.name for p in TEST_IMAGES_DIR.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"}])
+    files = sorted([p.name for p in demo_dir.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"}])
     # Chọn đại diện cả ảnh ô tô (1 dòng) và xe máy (2 dòng)
     cars = [f for f in files if "Car" in f][: limit // 2]
     bikes = [f for f in files if "xemay" in f.lower()][: limit // 2]
@@ -219,7 +227,7 @@ def api_list_demo_images(limit: int = 24):
 @router.get("/demo/sample-image/{filename}", include_in_schema=False)
 def api_get_demo_image(filename: str):
     safe_name = Path(filename).name
-    target = TEST_IMAGES_DIR / safe_name
+    target = _resolve_demo_images_dir() / safe_name
     if not target.exists():
         raise HTTPException(status_code=404, detail="Không tìm thấy ảnh mẫu.")
     return FileResponse(str(target))
@@ -228,7 +236,7 @@ def api_get_demo_image(filename: str):
 @router.post("/demo/recognize-sample", response_model=LPRResultSchema, summary="Chạy AI LPR trực tiếp trên 1 ảnh mẫu từ tập Test")
 def api_recognize_demo_sample(filename: str = Form(...)):
     safe_name = Path(filename).name
-    target = TEST_IMAGES_DIR / safe_name
+    target = _resolve_demo_images_dir() / safe_name
     if not target.exists():
         raise HTTPException(status_code=404, detail="Không tìm thấy ảnh mẫu.")
     return lpr_engine.recognize_bytes(target.read_bytes(), prefix="demo")
