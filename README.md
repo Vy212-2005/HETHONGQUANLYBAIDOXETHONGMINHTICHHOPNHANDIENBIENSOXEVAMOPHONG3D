@@ -1,73 +1,35 @@
-# Hệ thống Quản lý Bãi đỗ xe Thông minh tích hợp AI Nhận diện Biển số & Mô phỏng 3D (`GRAND_RIVER_CENTER`)
+# HỆ THỐNG QUẢN LÝ BÃI ĐỖ XE THÔNG MINH TÍCH HỢP NHẬN DIỆN BIỂN SỐ XE VÀ MÔ PHỎNG 3D
 
-Hệ thống quản lý bãi đỗ xe thông minh xây dựng bằng **Python (FastAPI + SQLAlchemy 2.0 + Ultralytics YOLO + OpenCV + EasyOCR + WebSocket + Three.js 3D Digital Twin)**.
+## Giới thiệu
 
----
+Đây là dự án đồ án xây dựng hệ thống quản lý bãi đỗ xe thông minh (GRAND RIVER CENTER) tích hợp trí tuệ nhân tạo nhận diện biển số xe tự động (ALPR) và mô phỏng không gian 3D Digital Twin theo thời gian thực. Hệ thống giúp tự động hóa quy trình kiểm soát phương tiện ra/vào, tăng cường an ninh chống gian lận, trực quan hóa toàn bộ bãi đỗ xe 3D và hỗ trợ khách hàng tìm xe, thanh toán nhanh chóng.
 
-## 1. Cấu trúc thư mục dự án
+## Chức năng chính
 
-```text
-c:\SmartParking\
-├── app/
-│   ├── config.py                # Cấu hình trung tâm (.env)
-│   ├── main.py                  # Entrypoint FastAPI + Static 3D + WebSocket Hub
-│   ├── database/
-│   │   ├── connection.py        # SQLAlchemy Engine (SQLite mặc định / PostgreSQL sẵn sàng)
-│   │   └── models.py            # Thiết kế 9 bảng chuẩn 3NF có ràng buộc khóa ngoại
-│   ├── schemas/parking.py       # Pydantic Input/Output Validation
-│   ├── ai/
-│   │   ├── preprocessor.py      # Tiền xử lý ảnh biển số (CLAHE, tách 1 dòng / 2 dòng VN)
-│   │   ├── lpr_engine.py        # Pipeline YOLO + EasyOCR + VN Regex Post-processing
-│   │   └── slot_detector.py     # Phát hiện trạng thái ô đỗ bằng ROI Polygon (PKLot/CNRPark)
-│   ├── services/
-│   │   ├── parking_service.py   # Nghiệp vụ Check-in / Check-out / Blacklist / Tính phí
-│   │   └── model3d_service.py   # Tự động nạp mô hình 3D GRAND_RIVER_CENTER.*
-│   ├── realtime/ws_manager.py   # Kênh đồng bộ thời gian thực sang 3D Digital Twin
-│   ├── api/routes.py            # Toàn bộ REST API (/docs)
-│   └── web/                     # Giao diện Control Center + Engine 3D Three.js
-├── assets/models/               # ĐẶT FILE 3D GRAND_RIVER_CENTER.* TẠI ĐÂY
-├── scripts/
-│   ├── seed_database.py         # Khởi tạo dữ liệu nền bãi đỗ xe
-│   ├── download_datasets.py     # Tải bộ dataset huấn luyện AI chính thống
-│   └── train_lpr_yolo.py        # Huấn luyện mô hình YOLO phát hiện biển số
-└── tests/
-    └── test_parking_flow.py     # Bộ kiểm thử tự động toàn bộ luồng dữ liệu
-```
+- Nhận diện biển số xe Việt Nam tự động 1 dòng / 2 dòng từ ảnh tải lên, Webcam Live, ảnh thực tế và Camera RTSP
+- Phân loại tự động loại xe (Ô tô, Xe máy, Xe máy điện), kiểu dáng, hãng xe, màu sơn và so khớp khuôn mặt tài xế cổng vào/ra để chống gian lận biển số giả
+- Mô phỏng 3D Digital Twin khuôn viên GRAND RIVER CENTER (316 ô đỗ chia 8 khu vực quanh TTTM, 8 chốt kiểm soát, tài xế đi bộ từ xe vào TTTM, thời tiết động, chế độ lái thử Driver POV, tua lại lịch sử Time-lapse và mô phỏng giờ cao điểm)
+- Trung tâm giám sát Camera CCTV 16 kênh thời gian thực (1 Cam / Lưới 4 Cam 2×2) và Camera trần AI tự phát hiện trạng thái trống/có xe trên từng ô đỗ (Slot Occupancy ROI)
+- Thanh toán VietQR động chuẩn NAPAS 247 tích hợp Webhook (SePay / PayOS / VNPay / MoMo) tự động xác nhận thanh toán và mở Barrier
+- Phân quyền xác thực JWT (HS256) tách biệt 2 cổng độc lập: Trạm Bảo vệ / Thu ngân (`/guard`) và Cổng Khách gửi xe Find My Car (`/customer`) kèm bản đồ dẫn đường đi bộ 2D từ 4 sảnh TTTM
 
----
+## Công nghệ sử dụng
 
-## 2. Hướng dẫn chạy nhanh (2 bước)
+- Python (ngôn ngữ chính để xây dựng hệ thống Backend, xử lý dữ liệu và mô hình AI)
+- Ultralytics YOLO11, OpenCV & EasyOCR (nhận diện biển số xe, thuộc tính phương tiện, khuôn mặt tài xế và trạng thái ô đỗ)
+- FastAPI & WebSocket (xây dựng REST API, xác thực JWT, Webhook thanh toán và đồng bộ dữ liệu thời gian thực)
+- SQLAlchemy & SQLite (quản lý cơ sở dữ liệu 9 bảng chuẩn 3NF lưu trữ phương tiện, ô đỗ, phiên gửi xe, giao dịch và nhật ký AI)
+- Three.js & Blender 3D (dựng và hiển thị mô phỏng 3D Digital Twin khuôn viên GRAND RIVER CENTER trên trình duyệt)
+- Antigravity (hỗ trợ xử lý logic, cấu trúc chương trình và tối ưu hóa hệ thống)
 
-Mô hình 3D thực tế **`GRAND_RIVER_CENTER.glb`** (Phương án B — 315 × 170 m) và **596 ô đỗ xe** (`P1–P3 + 4 ô EV`) cùng **6 Camera ALPR cổng Gate A/B/C** đã được tích hợp sẵn trong dự án.
+## Link demo hệ thống
 
-### Bước 1: Khởi tạo / Nạp lại cơ sở dữ liệu (tùy chọn, đã nạp sẵn)
-```powershell
-python scripts/seed_database.py --reset
-```
+- Chạy cục bộ / Wi-Fi LAN: chạy `python run_demo.py` → mở `http://localhost:8000`
+- Tạo link HTTPS công khai tức thì: nhấp đúp `SHARE_PUBLIC.bat` (hoặc chạy `python share_public.py`)
+- Tài khoản trải nghiệm:
+  - Trạm Bảo vệ / Thu ngân (`/guard`): `gate_operator` / `gate123`
+  - Cổng Khách gửi xe (`/customer`): `customer` / `customer123`
 
-### Bước 2: Khởi động máy chủ Smart Parking 3D
-```powershell
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
-Mở trình duyệt truy cập:
-- **Trung tâm điều khiển & Mô phỏng 3D:** `http://127.0.0.1:8000`
-- **Tài liệu API Swagger UI:** `http://127.0.0.1:8000/docs`
+## Tác giả
 
----
-
-## 3. Quy trình Dữ liệu & Huấn luyện AI (G2.1 → G3.1)
-```powershell
-# 1. Tải bộ dữ liệu biển số Việt Nam chính thống (MIT & Apache 2.0)
-python scripts/download_datasets.py --source all
-
-# 2. Làm sạch, lọc trùng MD5, cân bằng lớp, Augmentation & chia Train/Val/Test + xuất biểu đồ
-python scripts/prepare_dataset_g22.py
-
-# 3. Huấn luyện YOLO trên GPU (tự xuất ra weights/lpr_best.pt)
-python scripts/train_lpr_yolo.py --data data/datasets/vn_lpr_standardized/data.yaml --epochs 80
-```
-
-## 4. Chạy bộ kiểm thử tự động
-```powershell
-pytest -v
-```
+Nguyễn Ngọc Phương Vy - DH23TIN05 - 234849 Sinh viên ngành Công nghệ Thông tin Trường Đại học Nam Cần Thơ
