@@ -10,7 +10,9 @@ venv/
 # Dữ liệu ảnh dung lượng lớn (tải lại bằng scripts/download_datasets.py & prepare_dataset_g22.py)
 data/datasets/
 data/captures/
-data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
 
 # Thư mục log huấn luyện nặng của Ultralytics
 runs/
