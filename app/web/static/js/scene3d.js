@@ -145,6 +145,7 @@ export class ParkingScene3D {
     this.vehicleMeshes = new Map();
     this._handledEvents = new Set();
     this.followSlotId = null;
+    this.forceFollowExit = false;
 
     this.buildingGroup = null;
     this.canopyGroup = null;
@@ -278,6 +279,7 @@ export class ParkingScene3D {
       this.userDraggingCamera = true;
       this.followSlotId = null;
       this.followWalker = null;
+      this.forceFollowExit = false;
     });
     this.controls.addEventListener("end", () => {
       this.userDraggingCamera = false;
@@ -1755,7 +1757,35 @@ export class ParkingScene3D {
     if (!enabled) {
       this.followSlotId = null;
       this.followWalker = null;
+      this.forceFollowExit = false;
     }
+  }
+
+  /** Ép camera 3D lia mượt tới & bám theo xe đang rời bãi (kể cả khi vừa tắt autoFollow sau giờ cao điểm) */
+  trackExitingSlot(slotId) {
+    if (this.driverPovEnabled || slotId == null) return;
+    this.followWalker = null;
+    this.followSlotId = slotId;
+    this.forceFollowExit = true;
+    this.userDraggingCamera = false;
+  }
+
+  /** Tính vị trí camera bám theo phía mặt ngoài khu vực để tòa TTTM ở giữa KHÔNG bao giờ che khuất xe */
+  _computeFollowCameraPos(p) {
+    if (p.z < -25) {
+      // Khu A / B phía Bắc -> nhìn từ phía Bắc vào
+      return new THREE.Vector3(p.x + (p.x >= 0 ? 18 : -18), p.y + 24, p.z - 28);
+    }
+    if (p.x < -45) {
+      // Khu Ô tô 1 phía Tây -> nhìn từ phía Tây vào
+      return new THREE.Vector3(p.x - 28, p.y + 24, p.z + (p.z >= 0 ? 18 : -18));
+    }
+    if (p.x > 45) {
+      // Khu Ô tô 2 phía Đông -> nhìn từ phía Đông vào
+      return new THREE.Vector3(p.x + 28, p.y + 24, p.z + (p.z >= 0 ? 18 : -18));
+    }
+    // Khu EV-VIP, EV-MOTO, Khu C / D phía Nam -> nhìn từ phía Nam vào
+    return new THREE.Vector3(p.x + (p.x >= 0 ? 18 : -18), p.y + 24, p.z + 28);
   }
 
   /** Đồng bộ 268 ô đỗ từ Backend Database lên bản đồ 3D */
@@ -2166,7 +2196,10 @@ export class ParkingScene3D {
     this._removeScanRing(v);
     this.scene.remove(v.mesh);
     this.vehicleMeshes.delete(slotId);
-    if (this.followSlotId === slotId) this.followSlotId = null;
+    if (this.followSlotId === slotId) {
+      this.followSlotId = null;
+      this.forceFollowExit = false;
+    }
   }
 
   _spawnVehicleAtSlot(slot, animateFromGate = true, gateCode = "CAM-CAR1-IN", colorHex = null) {
@@ -2310,7 +2343,9 @@ export class ParkingScene3D {
         }
         this._animateVehicleExit(entry.data, gateKey, false);
         this._refreshAllZoneLedCounters();
-        if (this.autoFollowVehicle && !this.driverPovEnabled) {
+        if (!event.is_rush_hour && !this.driverPovEnabled) {
+          this.trackExitingSlot(entry.data.id);
+        } else if (this.autoFollowVehicle && !this.driverPovEnabled) {
           this.followWalker = null;
           this.followSlotId = entry.data.id;
         }
@@ -2335,7 +2370,7 @@ export class ParkingScene3D {
           this.barrierTimers[gateKey] = 0;
           this.cctvAlerts[gateKey] = performance.now() + 8000;
           this._animateVehicleExit(entry.data, gateKey, true);
-          if (this.autoFollowVehicle) this.followSlotId = entry.data.id;
+          if (!this.driverPovEnabled) this.trackExitingSlot(entry.data.id);
           break;
         }
       }
@@ -2820,7 +2855,10 @@ export class ParkingScene3D {
             if (v.removing) {
               this.scene.remove(v.mesh);
               this.vehicleMeshes.delete(slotId);
-              if (this.followSlotId === slotId) this.followSlotId = null;
+              if (this.followSlotId === slotId) {
+      this.followSlotId = null;
+      this.forceFollowExit = false;
+    }
               continue;
             } else {
               v.mesh.rotation.set(0, v.targetRotY, 0);
@@ -3016,15 +3054,16 @@ export class ParkingScene3D {
       const desiredCam = new THREE.Vector3(p.x + 14, p.y + 15, p.z + 18);
       this.camera.position.lerp(desiredCam, 0.06);
       this.controls.target.lerp(new THREE.Vector3(p.x, p.y + 1.1, p.z), 0.1);
-    } else if (this.autoFollowVehicle && !this.userDraggingCamera && this.followSlotId !== null) {
+    } else if ((this.autoFollowVehicle || this.forceFollowExit) && !this.userDraggingCamera && this.followSlotId !== null) {
       const fv = this.vehicleMeshes.get(this.followSlotId);
       if (fv) {
         const p = fv.mesh.position;
-        const desiredCam = new THREE.Vector3(p.x + 24, p.y + 32, p.z + 34);
-        this.camera.position.lerp(desiredCam, 0.05);
-        this.controls.target.lerp(new THREE.Vector3(p.x, p.y + 0.8, p.z), 0.08);
+        const desiredCam = this._computeFollowCameraPos(p);
+        this.camera.position.lerp(desiredCam, this.forceFollowExit ? 0.11 : 0.07);
+        this.controls.target.lerp(new THREE.Vector3(p.x, p.y + 0.9, p.z), this.forceFollowExit ? 0.16 : 0.10);
       } else {
         this.followSlotId = null;
+        this.forceFollowExit = false;
       }
     }
 

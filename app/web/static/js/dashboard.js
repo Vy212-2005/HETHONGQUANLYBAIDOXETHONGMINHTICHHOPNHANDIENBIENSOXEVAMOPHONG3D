@@ -4,7 +4,7 @@
  * Kết nối Giao diện điều khiển <-> REST API FastAPI <-> WebSocket <-> 3D Scene.
  */
 
-import { ParkingScene3D } from "./scene3d.js?v=29";
+import { ParkingScene3D } from "./scene3d.js?v=30";
 
 // ==============================================================================
 // TỰ ĐỘNG ĐÍNH KÈM JWT BEARER TOKEN CHO MỌI YÊU CẦU /api/...
@@ -643,6 +643,7 @@ function connectWebSocket() {
   ws.onmessage = async (msg) => {
     if (msg.data === "pong") return;
     const event = JSON.parse(msg.data);
+    if (rushHourActive) event.is_rush_hour = true;
     scene3d.handleRealtimeEvent(event);
     if (event.data_flow_trace) renderDataFlowTrace(event.data_flow_trace);
 
@@ -990,6 +991,7 @@ el.btnCheckin.addEventListener("click", async () => {
   showAlert(`Xe ${data.session.plate_snapshot_in} đã vào ô ${data.session.slot_code} (Mã vé: ${data.session.ticket_code})`);
   if (data.event) {
     scene3d.handleRealtimeEvent(data.event);
+    if (data.event.slot?.id != null) scene3d.trackExitingSlot(data.event.slot.id);
     if (data.event.data_flow_trace) renderDataFlowTrace(data.event.data_flow_trace);
   }
   el.inputPlate.value = "";
@@ -1418,6 +1420,7 @@ async function submitVerifiedCheckout() {
   );
   if (data.event) {
     scene3d.handleRealtimeEvent(data.event);
+    if (data.event.slot?.id != null) scene3d.trackExitingSlot(data.event.slot.id);
     if (data.event.data_flow_trace) renderDataFlowTrace(data.event.data_flow_trace);
   }
   await refreshAllData();
@@ -1606,6 +1609,7 @@ el.btnCeilingAuto?.addEventListener("click", () => {
 // BỘ CÔNG CỤ DEMO GIỜ CAO ĐIỂM (STRESS-TEST SIMULATOR — 20 XE TỪ BỘ 100 BIỂN SỐ)
 // ==============================================================================
 function stopRushHourSimulator(resetLabel = true) {
+  const wasActive = rushHourActive;
   rushHourActive = false;
   if (rushHourTimer) {
     clearTimeout(rushHourTimer);
@@ -1615,6 +1619,16 @@ function stopRushHourSimulator(resetLabel = true) {
     el.btnRushHour.textContent = "🚀 Giờ cao điểm (20 xe)";
     el.btnRushHour.classList.remove("btn-danger");
     el.btnRushHour.classList.add("btn-primary");
+  }
+  // Khôi phục lại chế độ Theo dõi xe 3D sau khi kết thúc Giờ cao điểm để lần bấm Cho ra/vào kế tiếp tự lia theo xe!
+  if (wasActive && !autoFollowEnabled) {
+    autoFollowEnabled = true;
+    if (el.btnFollowToggle) {
+      el.btnFollowToggle.textContent = "Theo dõi xe 3D: BẬT";
+      el.btnFollowToggle.classList.remove("btn-outline");
+      el.btnFollowToggle.classList.add("btn-primary");
+    }
+    scene3d.setAutoFollow(true);
   }
 }
 
@@ -1705,7 +1719,10 @@ el.btnRushHour?.addEventListener("click", async () => {
           if (outRes.ok) {
             outCount += 1;
             const od = await outRes.json();
-            if (od.event) scene3d.handleRealtimeEvent(od.event);
+            if (od.event) {
+              od.event.is_rush_hour = true;
+              scene3d.handleRealtimeEvent(od.event);
+            }
           }
         }
       }
