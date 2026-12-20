@@ -30,6 +30,10 @@ def enhance_plate_crop(plate_bgr: np.ndarray, add_border: bool = True) -> np.nda
     if h < target_h:
         scale = target_h / max(h, 1)
         plate_bgr = cv2.resize(plate_bgr, (int(w * scale), target_h), interpolation=cv2.INTER_CUBIC)
+    elif h > 220:
+        # Hạ độ phân giải ảnh cắt quá lớn để CRAFT chạy nhanh trên CPU
+        scale = 220.0 / float(h)
+        plate_bgr = cv2.resize(plate_bgr, (max(1, int(w * scale)), 220), interpolation=cv2.INTER_AREA)
 
     gray = cv2.cvtColor(plate_bgr, cv2.COLOR_BGR2GRAY)
     clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))

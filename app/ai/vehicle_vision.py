@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -45,23 +46,30 @@ class _CocoDetectorHolder:
     def __init__(self) -> None:
         self._loaded = False
         self._model = None
+        self._lock = threading.Lock()
 
     def get_model(self):
         if self._loaded:
             return self._model
-        self._loaded = True
-        weights_path = BASE_DIR / "weights" / "yolo11n.pt"
-        if not weights_path.exists():
-            logger.info("Không tìm thấy weights/yolo11n.pt -> chạy chế độ OpenCV Heuristic.")
-            return None
-        try:
-            from ultralytics import YOLO
+        with self._lock:
+            if self._loaded:
+                return self._model
+            weights_path = BASE_DIR / "weights" / "yolo11n.pt"
+            if not weights_path.exists():
+                logger.info("Không tìm thấy weights/yolo11n.pt -> chạy chế độ OpenCV Heuristic.")
+                self._loaded = True
+                return None
+            try:
+                from ultralytics import YOLO
 
-            self._model = YOLO(str(weights_path))
-            logger.info("Đã nạp mô hình YOLO11n COCO cho Vehicle Attributes & Face/Slot AI.")
-        except Exception as exc:
-            logger.warning("Không thể nạp YOLO11n COCO (%s) -> dùng OpenCV fallback.", exc)
-            self._model = None
+                self._model = YOLO(str(weights_path))
+                self._model.fuse()
+                logger.info("Đã nạp & fuse mô hình YOLO11n COCO cho Vehicle Attributes & Face/Slot AI.")
+            except Exception as exc:
+                logger.warning("Không thể nạp YOLO11n COCO (%s) -> dùng OpenCV fallback.", exc)
+                self._model = None
+            finally:
+                self._loaded = True
         return self._model
 
 
@@ -88,7 +96,7 @@ def detect_coco_vehicles_and_persons(
             source=image_bgr,
             conf=conf,
             classes=[0, 2, 3, 5, 7],
-            imgsz=512,
+            imgsz=512 if use_cuda else 320,
             device=0 if use_cuda else "cpu",
             verbose=False,
         )

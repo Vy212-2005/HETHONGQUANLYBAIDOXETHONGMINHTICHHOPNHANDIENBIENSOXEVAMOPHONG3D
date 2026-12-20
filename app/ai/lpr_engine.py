@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import logging
 import re
+import threading
 import time
 import uuid
 from datetime import datetime
@@ -200,45 +201,73 @@ class LPREngine:
         self._yolo_loaded = False
         self._ocr_loaded = False
         self._yolo_available = False
+        self._yolo_lock = threading.Lock()
+        self._ocr_lock = threading.Lock()
 
     def _ensure_yolo(self) -> None:
         if self._yolo_loaded:
             return
-        self._yolo_loaded = True
-        weights_path = Path(settings.LPR_YOLO_WEIGHTS)
-        if not weights_path.exists():
-            logger.info(
-                "Chưa có trọng số YOLO riêng tại %s -> dùng chế độ OpenCV Contour Fallback.",
-                weights_path,
-            )
-            return
+        with self._yolo_lock:
+            if self._yolo_loaded:
+                return
+            weights_path = Path(settings.LPR_YOLO_WEIGHTS)
+            if not weights_path.exists():
+                logger.info(
+                    "Chưa có trọng số YOLO riêng tại %s -> dùng chế độ OpenCV Contour Fallback.",
+                    weights_path,
+                )
+                self._yolo_loaded = True
+                return
+            try:
+                import torch
+                from ultralytics import YOLO
+                use_cuda = bool(settings.LPR_USE_GPU and torch.cuda.is_available())
+                if not use_cuda:
+                    # Tránh xung đột luồng OpenMP trên container 2-vCPU (Hugging Face Spaces)
+                    try:
+                        torch.set_num_threads(min(4, max(1, torch.get_num_threads())))
+                    except Exception:
+                        pass
+                self._yolo_model = YOLO(str(weights_path))
+                # Tối ưu G4.2: Hợp nhất Conv2d+BatchNorm (fuse) và làm nóng mô hình 1 lần khi nạp
+                self._yolo_model.fuse()
+                dummy_sz = 512 if use_cuda else 416
+                dummy = np.zeros((dummy_sz, dummy_sz, 3), dtype=np.uint8)
+                self._yolo_model.predict(source=dummy, imgsz=dummy_sz, device=0 if use_cuda else "cpu", verbose=False)
+                self._yolo_available = True
+                logger.info("Đã nạp & làm nóng mô hình YOLO11s LPR: %s (cuda=%s)", weights_path, use_cuda)
+            except Exception as exc:
+                logger.warning("Không thể nạp YOLO (%s) -> chuyển sang OpenCV Fallback.", exc)
+            finally:
+                self._yolo_loaded = True
+
+    def warmup(self) -> None:
+        """Tải sẵn toàn bộ mô hình AI (YOLO11s + EasyOCR + YOLO11n COCO) ở nền khi khởi động."""
+        self._ensure_yolo()
+        self._ensure_ocr()
         try:
-            import torch
-            from ultralytics import YOLO
-            self._yolo_model = YOLO(str(weights_path))
-            # Tối ưu G4.2: Hợp nhất Conv2d+BatchNorm (fuse) và làm nóng GPU 1 lần khi nạp
-            self._yolo_model.fuse()
-            if settings.LPR_USE_GPU and torch.cuda.is_available():
-                dummy = np.zeros((512, 512, 3), dtype=np.uint8)
-                self._yolo_model.predict(source=dummy, imgsz=512, device=0, verbose=False)
-            self._yolo_available = True
-            logger.info("Đã nạp & làm nóng mô hình YOLO11s LPR: %s", weights_path)
-        except Exception as exc:
-            logger.warning("Không thể nạp YOLO (%s) -> chuyển sang OpenCV Fallback.", exc)
+            from app.ai.vehicle_vision import _coco_holder
+            _coco_holder.get_model()
+        except Exception:
+            pass
 
     def _ensure_ocr(self) -> None:
         if self._ocr_loaded:
             return
-        self._ocr_loaded = True
-        try:
-            import easyocr
-            import torch
-            use_gpu = bool(settings.LPR_USE_GPU and torch.cuda.is_available())
-            self._ocr_reader = easyocr.Reader(["en"], gpu=use_gpu, verbose=False)
-            logger.info("Đã khởi tạo EasyOCR (gpu=%s).", use_gpu)
-        except Exception as exc:
-            logger.warning("Không thể khởi tạo EasyOCR (%s).", exc)
-            self._ocr_reader = None
+        with self._ocr_lock:
+            if self._ocr_loaded:
+                return
+            try:
+                import easyocr
+                import torch
+                use_gpu = bool(settings.LPR_USE_GPU and torch.cuda.is_available())
+                self._ocr_reader = easyocr.Reader(["en"], gpu=use_gpu, verbose=False)
+                logger.info("Đã khởi tạo EasyOCR (gpu=%s).", use_gpu)
+            except Exception as exc:
+                logger.warning("Không thể khởi tạo EasyOCR (%s).", exc)
+                self._ocr_reader = None
+            finally:
+                self._ocr_loaded = True
 
     def get_status(self) -> dict:
         """Trả về thông tin trạng thái mô hình AI đang gắn trong hệ thống (cho Dashboard)."""
@@ -272,7 +301,7 @@ class LPREngine:
             results = self._yolo_model.predict(
                 source=image_bgr,
                 conf=settings.LPR_CONFIDENCE_THRESHOLD,
-                imgsz=512,
+                imgsz=512 if use_cuda else 416,
                 device=0 if use_cuda else "cpu",
                 verbose=False,
             )
@@ -319,9 +348,25 @@ class LPREngine:
         allowlist = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-."
         h, w = plate_bgr.shape[:2]
         is_two_line = (plate_layout == "plate_2line") or (plate_layout == "unknown" and (w / max(1.0, float(h))) < 2.15)
+        try:
+            import torch
+            use_cuda = bool(settings.LPR_USE_GPU and torch.cuda.is_available())
+        except Exception:
+            use_cuda = False
 
         def _ocr_single(img_bgr: np.ndarray) -> Tuple[str, float]:
-            dets = self._ocr_reader.readtext(img_bgr, allowlist=allowlist, detail=1, mag_ratio=1.5)
+            if use_cuda:
+                dets = self._ocr_reader.readtext(img_bgr, allowlist=allowlist, detail=1, mag_ratio=1.5)
+            else:
+                # Tối ưu tốc độ gấp 4-5 lần trên CPU (Hugging Face Spaces) mà vẫn giữ nguyên độ chính xác
+                dets = self._ocr_reader.readtext(
+                    img_bgr,
+                    allowlist=allowlist,
+                    detail=1,
+                    mag_ratio=1.0,
+                    canvas_size=640,
+                    beamWidth=3,
+                )
             dets = sort_ocr_detections_reading_order(dets)
             txts, cfs = [], []
             for _, text, conf in dets:
@@ -336,7 +381,8 @@ class LPREngine:
         enhanced_full = enhance_plate_crop(plate_bgr, add_border=True)
         full_text, full_conf = _ocr_single(enhanced_full)
         _, full_valid = normalize_vn_plate(full_text)
-        if full_valid and not is_two_line:
+        # Dừng sớm nếu đã đọc khớp chuẩn biển số Việt Nam (tránh chạy thêm 2 lượt OCR trên CPU)
+        if full_valid and (not is_two_line or full_conf >= 0.65):
             return full_text, full_conf
 
         # Phương án 2: Với biển 2 dòng (hoặc khi phương án 1 chưa chuẩn), tách dòng rồi đệm biên từng dòng

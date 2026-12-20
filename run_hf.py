@@ -9,11 +9,15 @@
 """
 
 import os
+import threading
 
-# Ép tắt Gradio SSR & tách cổng nội bộ để Uvicorn luôn độc chiếm cổng 7860 trên HF Spaces
+# Ép tắt Gradio SSR, tối ưu luồng CPU (tránh nghẽn OpenMP trên 2-vCPU HF) & tách cổng nội bộ
 os.environ["LPR_USE_GPU"] = "false"
 os.environ["GRADIO_SSR_MODE"] = "false"
 os.environ["GRADIO_SERVER_PORT"] = "7861"
+os.environ.setdefault("OMP_NUM_THREADS", "2")
+os.environ.setdefault("MKL_NUM_THREADS", "2")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "2")
 
 try:
     import spaces  # Phải import trước torch/ultralytics trên Hugging Face ZeroGPU
@@ -76,7 +80,27 @@ def build_hf_app():
         return fastapi_app
 
 
+def _start_background_ai_warmup() -> None:
+    """Tải sẵn YOLO11s + EasyOCR + YOLO11n COCO ở nền để lần quét đầu tiên không phải chờ lâu."""
+    def _runner():
+        try:
+            import torch
+            torch.set_num_threads(2)
+        except Exception:
+            pass
+        try:
+            from app.ai.lpr_engine import lpr_engine
+            print("[run_hf] Đang làm nóng sẵn mô hình AI (YOLO11s + EasyOCR + YOLO11n) ở nền...", flush=True)
+            lpr_engine.warmup()
+            print("[run_hf] Đã làm nóng xong toàn bộ mô hình AI — sẵn sàng quét nhanh!", flush=True)
+        except Exception as exc:
+            print(f"[run_hf] Cảnh báo warmup AI: {exc}", flush=True)
+
+    threading.Thread(target=_runner, daemon=True, name="ai-warmup").start()
+
+
 _bootstrap_database()
+_start_background_ai_warmup()
 app = build_hf_app()
 
 
