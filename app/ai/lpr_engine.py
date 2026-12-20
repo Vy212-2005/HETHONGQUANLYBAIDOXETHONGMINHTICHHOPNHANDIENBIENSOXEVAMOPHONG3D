@@ -261,6 +261,24 @@ class LPREngine:
                 import easyocr
                 import torch
                 use_gpu = bool(settings.LPR_USE_GPU and torch.cuda.is_available())
+                if not use_gpu:
+                    # Khắc phục lỗi Hugging Face ZeroGPU: EasyOCR hardcode pin_memory=True trong DataLoader
+                    # khiến PyTorch gọi data.pin_memory() và văng "RuntimeError: No CUDA GPUs are available"
+                    _orig_dl = torch.utils.data.DataLoader
+                    if not getattr(_orig_dl, "_cpu_safe_patched", False):
+                        class _CpuSafeDataLoader(_orig_dl):
+                            _cpu_safe_patched = True
+
+                            def __init__(self, *args, **kwargs):
+                                kwargs["pin_memory"] = False
+                                super().__init__(*args, **kwargs)
+
+                        torch.utils.data.DataLoader = _CpuSafeDataLoader
+                        try:
+                            import easyocr.recognition as _easyocr_rec
+                            _easyocr_rec.torch.utils.data.DataLoader = _CpuSafeDataLoader
+                        except Exception:
+                            pass
                 self._ocr_reader = easyocr.Reader(["en"], gpu=use_gpu, verbose=False)
                 logger.info("Đã khởi tạo EasyOCR (gpu=%s).", use_gpu)
             except Exception as exc:

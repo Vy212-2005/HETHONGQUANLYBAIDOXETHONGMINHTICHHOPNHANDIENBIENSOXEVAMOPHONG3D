@@ -590,32 +590,50 @@ el.demoSampleSelect?.addEventListener("change", () => {
 el.btnDemoScan?.addEventListener("click", async () => {
   const filename = el.demoSampleSelect.value;
   if (!filename) return;
+  const origLabel = el.btnDemoScan.textContent;
+  el.btnDemoScan.disabled = true;
+  el.btnDemoScan.textContent = "Đang quét AI...";
   showAlert(`Đang chạy YOLO11s + EasyOCR trên ảnh bãi xe thật: ${filename}...`);
-  const fd = new FormData();
-  fd.append("filename", filename);
-  const res = await fetch("/api/demo/recognize-sample", { method: "POST", body: fd });
-  const data = await res.json();
-  if (!res.ok) {
-    showAlert(data.detail || "Không thể quét ảnh mẫu.", true);
-    return;
+  try {
+    const fd = new FormData();
+    fd.append("filename", filename);
+    const res = await fetch("/api/demo/recognize-sample", { method: "POST", body: fd });
+    const rawText = await res.text();
+    let data = {};
+    try { data = JSON.parse(rawText); } catch { data = { detail: rawText || `HTTP ${res.status}` }; }
+    if (!res.ok) {
+      showAlert(data.detail || "Không thể quét ảnh mẫu.", true);
+      return;
+    }
+    applyLprPreview(data);
+    showAlert(`AI đọc xong: ${data.plate_number || data.raw_text || "Chưa rõ"} [${data.plate_layout}] (${data.inference_ms}ms)`);
+  } catch (err) {
+    showAlert(`Lỗi kết nối khi quét AI: ${err.message || err}`, true);
+  } finally {
+    el.btnDemoScan.disabled = false;
+    el.btnDemoScan.textContent = origLabel;
   }
-  applyLprPreview(data);
-  showAlert(`AI đọc xong: ${data.plate_number || data.raw_text || "Chưa rõ"} [${data.plate_layout}] (${data.inference_ms}ms)`);
 });
 
 el.btnRtspScan?.addEventListener("click", async () => {
   const source = el.inputRtspUrl.value.trim() || "0";
   showAlert(`Đang chụp khung hình từ nguồn Camera '${source}'...`);
-  const fd = new FormData();
-  fd.append("source", source);
-  const res = await fetch("/api/camera/rtsp-recognize", { method: "POST", body: fd });
-  const data = await res.json();
-  if (!res.ok) {
-    showAlert(data.detail || "Không kết nối được Camera RTSP/USB.", true);
-    return;
+  try {
+    const fd = new FormData();
+    fd.append("source", source);
+    const res = await fetch("/api/camera/rtsp-recognize", { method: "POST", body: fd });
+    const rawText = await res.text();
+    let data = {};
+    try { data = JSON.parse(rawText); } catch { data = { detail: rawText || `HTTP ${res.status}` }; }
+    if (!res.ok) {
+      showAlert(data.detail || "Không kết nối được Camera RTSP/USB.", true);
+      return;
+    }
+    applyLprPreview(data);
+    showAlert(`Camera '${source}' -> ${data.plate_number || data.raw_text || "Chưa rõ"} (${data.inference_ms}ms)`);
+  } catch (err) {
+    showAlert(`Lỗi kết nối Camera: ${err.message || err}`, true);
   }
-  applyLprPreview(data);
-  showAlert(`Camera '${source}' -> ${data.plate_number || data.raw_text || "Chưa rõ"} (${data.inference_ms}ms)`);
 });
 
 async function load3DModel() {
